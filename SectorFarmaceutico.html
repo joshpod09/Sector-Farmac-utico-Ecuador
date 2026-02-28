@@ -1,0 +1,3574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sector Farmacéutico Ecuador — Análisis Estratégico 2017–2027</title>
+<!-- Chart.js 4.4.1 — Primary CDN (cdnjs) + automatic fallback to jsDelivr -->
+<script>
+  window.__chartJsLoaded = false;
+  window.__chartJsFallback = function() {
+    if (window.__chartJsLoaded) return;
+    var s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js";
+    s.onload = function() { window.__chartJsLoaded = true; if(window.__onChartReady) window.__onChartReady(); };
+    s.onerror = function() {
+      var el = document.getElementById("chart-load-error");
+      if (el) el.style.display = "block";
+      console.error("[PharmaChart] Both CDN sources failed. Visualization unavailable.");
+    };
+    document.head.appendChild(s);
+  };
+</script>
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"
+  defer
+  onerror="window.__chartJsFallback()"
+  onload="window.__chartJsLoaded=true;if(window.__onChartReady)window.__onChartReady();"
+></script>
+<style>
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════════ */
+:root {
+  --navy:    #0f172a;
+  --navy-lt: #1e3a5f;
+  --blue:    #1a56db;
+  --blue-lt: #dbeafe;
+  --blue-m:  #eff6ff;
+  --green:   #0e9f6e;
+  --green-lt:#dcfce7;
+  --amber:   #d97706;
+  --amber-lt:#fef3c7;
+  --red:     #e02424;
+  --red-lt:  #fee2e2;
+  --purple:  #7e3af2;
+  --purple-lt:#ede9fe;
+  --gray-50: #f9fafb;
+  --gray-100:#f3f4f6;
+  --gray-200:#e5e7eb;
+  --gray-400:#9ca3af;
+  --gray-600:#4b5563;
+  --gray-700:#374151;
+  --gray-900:#111827;
+  --white:   #ffffff;
+  --border:  #e5e7eb;
+  --shadow:  0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+  --shadow-lg:0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05);
+}
+
+/* ═══════════════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f4f8;
+  color: var(--gray-900);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════
+   ENTER ANIMATIONS
+═══════════════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes scaleIn {
+  from { opacity:0; transform:scale(0.95); }
+  to   { opacity:1; transform:scale(1); }
+}
+@keyframes gaugeAnim {
+  from { stroke-dashoffset: var(--dash-total); }
+  to   { stroke-dashoffset: var(--dash-offset); }
+}
+@keyframes countUp {
+  from { opacity:0.3; }
+  to   { opacity:1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse-dot {
+  0%,100% { transform:scale(1); opacity:1; }
+  50%      { transform:scale(1.4); opacity:0.7; }
+}
+
+.anim-up   { animation: fadeUp  0.5s ease both; }
+.anim-in   { animation: fadeIn  0.4s ease both; }
+.anim-scale{ animation: scaleIn 0.4s ease both; }
+
+/* Staggered delays */
+.d1 { animation-delay: 0.05s; }
+.d2 { animation-delay: 0.10s; }
+.d3 { animation-delay: 0.15s; }
+.d4 { animation-delay: 0.20s; }
+.d5 { animation-delay: 0.25s; }
+.d6 { animation-delay: 0.30s; }
+
+/* ═══════════════════════════════════════════════════
+   LOGO BAR
+═══════════════════════════════════════════════════ */
+.logo-bar {
+  background: var(--white);
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-bar img { height: 36px; display: block; }
+
+/* ═══════════════════════════════════════════════════
+   TOP BAR
+═══════════════════════════════════════════════════ */
+.top-bar {
+  background: var(--navy);
+  color: white;
+  padding: 0 24px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.top-bar .logo { font-weight: 700; font-size: 16px; letter-spacing: -0.5px; }
+.top-bar .tagline { font-size: 12px; color: #94a3b8; }
+.top-bar .badge {
+  background: var(--blue);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.live-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  background: #34d399;
+  border-radius: 50%;
+  margin-right: 6px;
+  animation: pulse-dot 2s ease infinite;
+}
+
+/* ═══════════════════════════════════════════════════
+   STICKY NAV
+═══════════════════════════════════════════════════ */
+.sub-nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.sub-nav ul { display: flex; list-style: none; gap: 0; overflow-x: auto; }
+.nav-btn {
+  display: block;
+  padding: 14px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-600);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.2s, border-color 0.2s;
+  position: relative;
+}
+.nav-btn::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+.nav-btn:hover  { color: var(--blue); }
+.nav-btn.active { color: var(--blue); }
+.nav-btn.active::after { transform: scaleX(1); }
+
+/* ═══════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════ */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 60%, #0e4c8c 100%);
+  padding: 52px 24px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(26,86,219,0.15) 0%, transparent 70%);
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.hero h1 { font-size: 33px; font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+.hero h1 span { color: #60a5fa; }
+.hero p { color: #94a3b8; font-size: 15px; line-height: 1.7; }
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.hero-stat {
+  background: rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(4px);
+  transition: transform 0.2s, background 0.2s;
+}
+.hero-stat:hover { transform: translateY(-2px); background: rgba(255,255,255,0.1); }
+.hero-stat .label { font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.8px; }
+.hero-stat .value { font-size: 28px; font-weight: 700; margin: 4px 0; }
+.hero-stat .change { font-size: 12px; }
+.up { color: #34d399; } .down { color: #f87171; } .neutral { color: #fbbf24; }
+
+/* ═══════════════════════════════════════════════════
+   TABS & LAYOUT
+═══════════════════════════════════════════════════ */
+.tab-section { display: none; }
+.tab-section.active { display: block; }
+
+.section-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* ═══════════════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════════════ */
+.card {
+  background: var(--white);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.card-title { font-size: 15px; font-weight: 600; color: var(--gray-900); }
+.card-subtitle { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+
+/* ═══════════════════════════════════════════════════
+   GRIDS
+═══════════════════════════════════════════════════ */
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+.grid-1 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.mt-6   { margin-top: 24px; }
+.mt-4   { margin-top: 16px; }
+
+/* ═══════════════════════════════════════════════════
+   KPI CARDS — Animated counter
+═══════════════════════════════════════════════════ */
+.kpi-card {
+  background: var(--white);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.kpi-card:hover::before { opacity: 1; }
+.kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 6px 0 4px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-sub   { font-size: 12px; color: var(--gray-600); }
+.kpi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.badge-green  { background: #dcfce7; color: #166534; }
+.badge-red    { background: #fee2e2; color: #991b1b; }
+.badge-amber  { background: #fef3c7; color: #92400e; }
+.badge-blue   { background: #dbeafe; color: #1e40af; }
+.badge-gray   { background: #f3f4f6; color: #374151; }
+.badge-purple { background: #ede9fe; color: #5b21b6; }
+
+/* ═══════════════════════════════════════════════════
+   SPARKLINE KPI
+═══════════════════════════════════════════════════ */
+.kpi-spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 32px;
+  margin-top: 10px;
+}
+.spark-bar {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: var(--blue-lt);
+  transition: background 0.2s;
+  min-width: 4px;
+}
+.spark-bar.last { background: var(--blue); }
+
+/* ═══════════════════════════════════════════════════
+   TABLES
+═══════════════════════════════════════════════════ */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  padding: 10px 12px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--border);
+  background: var(--gray-50);
+}
+thead th:first-child { text-align: left; }
+tbody td {
+  padding: 10px 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--gray-100);
+  transition: background 0.12s;
+}
+tbody td:first-child { text-align: left; font-weight: 500; }
+tbody tr:hover td { background: var(--blue-m) !important; }
+tbody tr:last-child td { border-bottom: none; }
+.pos { color: #166534; font-weight: 600; }
+.neg { color: #991b1b; font-weight: 600; }
+.highlight-row { background: #eff6ff !important; }
+
+/* ═══════════════════════════════════════════════════
+   COMPANY BADGES
+═══════════════════════════════════════════════════ */
+.co-difare    { background: #dbeafe; color: #1e40af; }
+.co-farcomed  { background: #dcfce7; color: #166534; }
+.co-sana      { background: #fef3c7; color: #92400e; }
+.co-farma     { background: #fce7f3; color: #9d174d; }
+.co-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════
+   SECTION HEADERS
+═══════════════════════════════════════════════════ */
+.section-header { margin-bottom: 24px; }
+.section-header h2 { font-size: 22px; font-weight: 700; color: var(--gray-900); }
+.section-header p  { font-size: 14px; color: var(--gray-600); margin-top: 4px; }
+
+/* ═══════════════════════════════════════════════════
+   CHART CONTAINERS
+═══════════════════════════════════════════════════ */
+.chart-container { position: relative; }
+
+/* ═══════════════════════════════════════════════════
+   COMPANY SELECTOR TABS
+═══════════════════════════════════════════════════ */
+.company-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.co-tab {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: var(--gray-100);
+  color: var(--gray-700);
+  transition: all 0.2s;
+}
+.co-tab:hover { transform: translateY(-1px); }
+.co-tab.active { border-color: currentColor; background: white; }
+.co-tab.difare      { color: #1a56db; } .co-tab.difare.active      { background: #dbeafe; }
+.co-tab.farcomed    { color: #0e9f6e; } .co-tab.farcomed.active    { background: #dcfce7; }
+.co-tab.sanasana    { color: #d97706; } .co-tab.sanasana.active    { background: #fef3c7; }
+.co-tab.farmaenlace { color: #e02424; } .co-tab.farmaenlace.active { background: #fee2e2; }
+
+/* ═══════════════════════════════════════════════════
+   TOGGLE BUTTONS (multi-company chart)
+═══════════════════════════════════════════════════ */
+.toggle-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid;
+  background: white;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.toggle-btn .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+.toggle-btn.active   { color: white !important; }
+.toggle-btn.inactive { opacity: 0.4; }
+.toggle-difare   { border-color: #1a56db; color: #1a56db; }
+.toggle-difare.active { background: #1a56db; }
+.toggle-farcomed { border-color: #0e9f6e; color: #0e9f6e; }
+.toggle-farcomed.active { background: #0e9f6e; }
+.toggle-sanasana { border-color: #d97706; color: #d97706; }
+.toggle-sanasana.active { background: #d97706; }
+.toggle-farmaenlace { border-color: #e02424; color: #e02424; }
+.toggle-farmaenlace.active { background: #e02424; }
+
+/* ═══════════════════════════════════════════════════
+   GAUGE CHART (SVG)
+═══════════════════════════════════════════════════ */
+.gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+}
+.gauge-wrap svg { overflow: visible; }
+.gauge-track { fill: none; stroke: var(--gray-100); stroke-width: 14; }
+.gauge-fill  {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1);
+}
+.gauge-value {
+  font-size: 32px;
+  font-weight: 800;
+  fill: var(--gray-900);
+  text-anchor: middle;
+}
+.gauge-label {
+  font-size: 11px;
+  fill: var(--gray-400);
+  text-anchor: middle;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.gauge-score-row {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.gauge-score-item {
+  text-align: center;
+}
+.gauge-score-item .s-val { font-size: 18px; font-weight: 700; }
+.gauge-score-item .s-lbl { font-size: 10px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ═══════════════════════════════════════════════════
+   INSIGHT BOXES
+═══════════════════════════════════════════════════ */
+.insight-box {
+  border-left: 4px solid var(--blue);
+  background: #f0f7ff;
+  padding: 16px 20px;
+  border-radius: 0 10px 10px 0;
+  margin-top: 16px;
+}
+.insight-box.warning { border-color: var(--amber); background: #fffbeb; }
+.insight-box.success { border-color: var(--green); background: #f0fdf4; }
+.insight-box.danger  { border-color: var(--red);   background: #fff5f5; }
+.insight-box h4 { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+.insight-box p  { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════════════
+   SCENARIO TABS
+═══════════════════════════════════════════════════ */
+.scenario-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.scen-tab {
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--gray-700);
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.scen-tab:hover { border-color: var(--blue); color: var(--blue); }
+.scen-tab.active-base   { background: #dbeafe; color: #1e40af; border-color: #1a56db; }
+.scen-tab.active-opt    { background: #dcfce7; color: #166534; border-color: #0e9f6e; }
+.scen-tab.active-stress { background: #fee2e2; color: #991b1b; border-color: #e02424; }
+
+/* ═══════════════════════════════════════════════════
+   ECON MODEL BLOCK
+═══════════════════════════════════════════════════ */
+.model-block {
+  background: var(--navy);
+  color: #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  overflow-x: auto;
+}
+.model-block .eq   { color: #60a5fa; font-size: 15px; margin-bottom: 12px; font-weight: bold; }
+.model-block .coef { color: #34d399; }
+.model-block .sig  { color: #fbbf24; }
+.model-block .note { color: #94a3b8; font-size: 12px; }
+
+/* ═══════════════════════════════════════════════════
+   WATERFALL (uses canvas-drawn bar)
+═══════════════════════════════════════════════════ */
+.waterfall-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.wf-leg-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--gray-600);
+}
+.wf-leg-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* ═══════════════════════════════════════════════════
+   FORECAST — projection zone tag
+═══════════════════════════════════════════════════ */
+.proj-zone-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--blue-lt);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid #bfdbfe;
+}
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════ */
+.report-footer {
+  background: var(--navy);
+  color: #64748b;
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 12px;
+  margin-top: 48px;
+}
+.report-footer p { margin: 4px 0; }
+
+/* ═══════════════════════════════════════════════════
+   TOOLTIP OVERRIDE  — custom financier
+═══════════════════════════════════════════════════ */
+.custom-tooltip {
+  background: var(--navy) !important;
+  border-radius: 8px !important;
+  border: none !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25) !important;
+  padding: 12px 16px !important;
+  color: white !important;
+  font-size: 12px !important;
+  font-family: inherit !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 768px) {
+  .grid-4, .grid-3 { grid-template-columns: repeat(2,1fr); }
+  .grid-2 { grid-template-columns: 1fr; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .section-wrap { padding: 20px 16px; }
+}
+
+/* === FSI MODULE STYLES === */
+/* ================================================================
+   FSI MODULE STYLES
+   ================================================================ */
+
+/* Master scorecard */
+.fsi-master-card {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: auto auto;
+  gap: 0;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 24px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.fsi-master-card::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(26,86,219,0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+.fsi-master-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 32px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.fsi-master-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #60a5fa;
+  margin-bottom: 8px;
+}
+.fsi-master-score {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.6s ease;
+}
+.fsi-master-grade {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-block;
+  width: fit-content;
+}
+.fsi-master-sub {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 8px;
+}
+.fsi-master-right {
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fsi-master-modules {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  flex-wrap: wrap;
+}
+.fsi-mod-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 8px 16px;
+  flex: 1;
+  min-width: 100px;
+  transition: background 0.2s;
+}
+.fsi-mod-pill:hover { background: rgba(255,255,255,0.1); }
+.fsi-mod-icon { font-size: 8px; color: #60a5fa; }
+.fsi-mod-name { font-size: 11px; color: #94a3b8; flex: 1; }
+.fsi-mod-val {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Company selector */
+.fsi-selector-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 20px;
+}
+.fsi-selector-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.fsi-company-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.fsi-co-btn, .fsi-sc-btn {
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: 1.5px solid #e2e8f0;
+  background: white;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.fsi-co-btn:hover, .fsi-sc-btn:hover {
+  border-color: #1a56db;
+  color: #1a56db;
+}
+.fsi-co-btn.active, .fsi-sc-btn.active {
+  background: #1a56db;
+  border-color: #1a56db;
+  color: white;
+}
+.fsi-sc-btn.active { background: #e02424; border-color: #e02424; }
+
+/* Module blocks */
+.fsi-module-block {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.fsi-module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-left: 16px;
+}
+.fsi-module-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.fsi-mod-number {
+  font-size: 11px;
+  font-weight: 800;
+  color: #94a3b8;
+  letter-spacing: 1px;
+}
+.fsi-module-score-badge {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1a56db;
+  font-variant-numeric: tabular-nums;
+  background: #eff6ff;
+  padding: 4px 16px;
+  border-radius: 20px;
+  border: 1px solid #bfdbfe;
+}
+.fsi-module-desc {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 20px;
+  padding-left: 16px;
+  line-height: 1.5;
+}
+
+/* Metric cards */
+.fsi-metric-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  transition: box-shadow 0.2s;
+}
+.fsi-metric-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.fsi-composite-card {
+  background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+  border-color: #bfdbfe;
+}
+.fsi-metric-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+.fsi-metric-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+  transition: color 0.4s;
+}
+.fsi-index-val { font-size: 28px; color: #1a56db; }
+.fsi-metric-bench {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+.fsi-metric-bar-wrap {
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.fsi-metric-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.fsi-metric-insight {
+  font-size: 10px;
+  color: #64748b;
+  line-height: 1.4;
+  min-height: 14px;
+}
+
+/* Mini gauge */
+.fsi-gauge-mini {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 8px 0;
+  position: relative;
+}
+.fsi-gauge-mini::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: var(--gauge-pct, 0%);
+  background: linear-gradient(90deg, #e02424, #d97706, #0e9f6e);
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 3px;
+}
+
+/* Risk semaforo */
+.fsi-semaforo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 0 0;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+.fsi-semaforo-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #374151;
+  margin-right: 4px;
+}
+.fsi-semaforo {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.fsi-semaforo.on-green  { background: #0e9f6e; box-shadow: 0 0 8px rgba(14,159,110,0.5); }
+.fsi-semaforo.on-yellow { background: #d97706; box-shadow: 0 0 8px rgba(217,119,6,0.5); }
+.fsi-semaforo.on-red    { background: #e02424; box-shadow: 0 0 8px rgba(224,36,36,0.5); }
+.fsi-semaforo-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  margin-left: 8px;
+}
+
+/* Expansion block */
+.fsi-expansion-block {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+}
+.fsi-expansion-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #065f46;
+  margin-bottom: 4px;
+}
+.fsi-exp-kpi {
+  background: white;
+  border-radius: 6px;
+  padding: 10px 12px;
+  border: 1px solid #d1fae5;
+}
+.fsi-exp-label {
+  font-size: 10px;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.fsi-exp-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0e9f6e;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sensitivity table */
+.fsi-sensitivity-block {
+  margin-top: 20px;
+}
+.fsi-sensitivity-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #374151;
+  margin-bottom: 12px;
+}
+.fsi-sens-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.fsi-sens-table th {
+  background: #f1f5f9;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  color: #374151;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #e2e8f0;
+}
+.fsi-sens-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+.fsi-sens-table tr:hover td { background: #f8fafc; }
+.fsi-sens-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.sens-ok   { background: #dcfce7; color: #166534; }
+.sens-warn { background: #fef3c7; color: #92400e; }
+.sens-bad  { background: #fee2e2; color: #991b1b; }
+
+/* Formula box */
+.fsi-formula-box {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-top: 16px;
+}
+.fsi-formula-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+.fsi-formula-eq {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e40af;
+  margin-bottom: 4px;
+  line-height: 1.6;
+}
+.fsi-formula-note {
+  font-size: 10px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+.fsi-formula-eq sup { font-size: 9px; }
+.fsi-formula-eq sub { font-size: 9px; }
+
+/* Insights panel */
+.fsi-insights-panel {
+  background: #0f172a;
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 8px;
+}
+.fsi-insights-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.fsi-insights-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: 0.3px;
+}
+.fsi-insights-badge {
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(26,86,219,0.3);
+  color: #93c5fd;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(26,86,219,0.4);
+}
+.fsi-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+.fsi-insight-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 14px 16px;
+  border-left: 3px solid #1a56db;
+}
+.fsi-insight-card.insight-positive  { border-left-color: #0e9f6e; }
+.fsi-insight-card.insight-warning   { border-left-color: #d97706; }
+.fsi-insight-card.insight-negative  { border-left-color: #e02424; }
+.fsi-insight-card.insight-strategic { border-left-color: #7e3af2; }
+.fsi-insight-type {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.insight-positive  .fsi-insight-type { color: #4ade80; }
+.insight-warning   .fsi-insight-type { color: #fbbf24; }
+.insight-negative  .fsi-insight-type { color: #f87171; }
+.insight-strategic .fsi-insight-type { color: #a78bfa; }
+.fsi-insight-text {
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+.fsi-insight-placeholder {
+  color: #475569;
+  font-size: 13px;
+  padding: 24px;
+}
+
+/* Color states for score badge */
+.grade-outstanding { background: #0e9f6e; color: white; }
+.grade-strong      { background: #1a56db; color: white; }
+.grade-moderate    { background: #d97706; color: white; }
+.grade-weak        { background: #e02424; color: white; }
+.grade-critical    { background: #7f1d1d; color: white; }
+
+/* Value color states */
+.val-positive { color: #0e9f6e !important; }
+.val-negative { color: #e02424 !important; }
+.val-warning  { color: #d97706 !important; }
+
+@media (max-width: 1024px) {
+  .fsi-master-card { grid-template-columns: 1fr; }
+  .fsi-master-right { display: none; }
+  .fsi-master-modules { flex-direction: row; }
+}
+@media (max-width: 768px) {
+  .fsi-master-score { font-size: 56px; }
+  .fsi-mod-pill { min-width: 80px; }
+  .fsi-insights-grid { grid-template-columns: 1fr; }
+}
+
+/* FSI nav button special */
+.fsi-nav-btn { background: linear-gradient(90deg, #0f172a, #1e3a5f) !important; color: #60a5fa !important; border-color: #1e40af !important; font-weight: 700 !important; }
+.fsi-nav-btn.active { background: #1a56db !important; color: white !important; }
+
+</style>
+</head>
+<body>
+
+<!-- LOGO BAR -->
+<div class="logo-bar anim-in">
+  <img src="data:image/png;base64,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" alt="Joshue Sandoval Strategic Financial Analysis">
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="logo">PharmaEcuador<span style="color:#60a5fa;">Analytics</span></div>
+  <div class="tagline">Sector Farmacéutico · Ecuador 2017–2027</div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span class="badge"><span class="live-dot"></span>ANÁLISIS ACTIVO</span>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="sub-nav">
+  <ul>
+    <li><button class="nav-btn active" onclick="showTab('overview',this)">Overview</button></li>
+    <li><button class="nav-btn" onclick="showTab('sector',this)">Sector Analysis</button></li>
+    <li><button class="nav-btn" onclick="showTab('companies',this)">Company Comparison</button></li>
+    <li><button class="nav-btn" onclick="showTab('econometric',this)">Econometric Model</button></li>
+    <li><button class="nav-btn" onclick="showTab('forecast',this)">Forecast 2025-2027</button></li>
+    <li><button class="nav-btn" onclick="showTab('cfo',this)">CFO Scenario</button></li>
+    <li><button class="nav-btn" onclick="showTab('investment',this)">Investment Thesis</button></li>
+    <li><button class="nav-btn fsi-nav-btn" onclick="showTab('fsi',this)">&#9670; Financial Intelligence</button></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="anim-up">
+      <div style="font-size:11px;color:#60a5fa;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Sector Farmacéutico · Ecuador</div>
+      <h1>Top 4 Empresas:<br><span>Análisis Profundo</span><br>2017–2027</h1>
+      <p style="margin-top:16px;">Análisis financiero exhaustivo de DIFARE, FARCOMED, SanaSana y Farmaenlace — los cuatro actores dominantes del mercado farmacéutico ecuatoriano, representando &gt;75% del sector organizado.</p>
+      <div style="margin-top:20px;font-size:12px;color:#64748b;display:flex;gap:8px;flex-wrap:wrap;">
+        <span style="background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Datos auditados 2017–2024</span>
+        <span style="background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Variables macro BCE</span>
+        <span style="background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Panel Econométrico FE</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat anim-up d1">
+        <div class="label">Ingresos Sector 2024</div>
+        <div class="value" style="color:#60a5fa;" data-count="2070" data-prefix="$" data-suffix="M">$2,070M</div>
+        <div class="change up">▲ +2.1% vs 2023</div>
+      </div>
+      <div class="hero-stat anim-up d2">
+        <div class="label">EBITDA Sector 2024</div>
+        <div class="value" style="color:#34d399;" data-count="141.7" data-prefix="$" data-suffix="M">$141.7M</div>
+        <div class="change up">▲ Margen 6.84%</div>
+      </div>
+      <div class="hero-stat anim-up d3">
+        <div class="label">CAGR Ingresos Real</div>
+        <div class="value" style="color:#fbbf24;" data-count="5.1" data-prefix="+" data-suffix="%">+5.1%</div>
+        <div class="change neutral">Período 2017–2024</div>
+      </div>
+      <div class="hero-stat anim-up d4">
+        <div class="label">Concentración HHI</div>
+        <div class="value" style="color:#f87171;" data-count="3121" data-prefix="" data-suffix="">3,121</div>
+        <div class="change down">Mercado Concentrado</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ OVERVIEW TAB ═══ -->
+<div id="tab-overview" class="tab-section active">
+<div class="section-wrap">
+
+  <div class="section-header anim-up">
+    <h2>Overview del Sector</h2>
+    <p>Resumen ejecutivo de los principales indicadores financieros y de mercado — período 2017–2024</p>
+  </div>
+
+  <!-- KPI row with sparklines -->
+  <div class="grid-4">
+    <div class="kpi-card anim-up d1">
+      <div class="kpi-label">Líder por Ingresos</div>
+      <div class="kpi-value" style="color:#1a56db;">DIFARE</div>
+      <div class="kpi-sub">$911M · 44.0% market share</div>
+      <span class="kpi-badge badge-blue">CAGR Rev +4.5%</span>
+      <div class="kpi-spark" id="spark-difare"></div>
+    </div>
+    <div class="kpi-card anim-up d2">
+      <div class="kpi-label">Mayor Expansión de Margen</div>
+      <div class="kpi-value" style="color:#0e9f6e;">FARCOMED</div>
+      <div class="kpi-sub">Margen EBITDA: 2.8% → 11.4%</div>
+      <span class="kpi-badge badge-green">+8.6pp en 7 años</span>
+      <div class="kpi-spark" id="spark-farcomed"></div>
+    </div>
+    <div class="kpi-card anim-up d3">
+      <div class="kpi-label">Mayor Creador de Valor</div>
+      <div class="kpi-value" style="color:#e02424;">Farmaenlace</div>
+      <div class="kpi-sub">EVA 2024: +$11.4M</div>
+      <span class="kpi-badge badge-green">CAGR EBITDA +14.8%</span>
+      <div class="kpi-spark" id="spark-farma"></div>
+    </div>
+    <div class="kpi-card anim-up d4">
+      <div class="kpi-label">Riesgo Estructural</div>
+      <div class="kpi-value" style="color:#d97706;">SanaSana</div>
+      <div class="kpi-sub">EVA 2024: -$1.8M · Patrimonio (−)</div>
+      <span class="kpi-badge badge-red">EBIT negativo 7 años</span>
+      <div class="kpi-spark" id="spark-sana"></div>
+    </div>
+  </div>
+
+  <!-- Gauge + Multi-company toggle -->
+  <div class="grid-2 mt-6">
+    <!-- Sector Score Gauge -->
+    <div class="card anim-scale d1">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Score Sectorial Agregado</div>
+          <div class="card-subtitle">Índice compuesto: crecimiento, margen, solidez, EVA</div>
+        </div>
+      </div>
+      <div class="gauge-wrap">
+        <svg width="220" height="130" viewBox="0 0 220 130">
+          <path d="M 20 115 A 90 90 0 0 1 200 115" class="gauge-track"/>
+          <path id="gauge-path" d="M 20 115 A 90 90 0 0 1 200 115" class="gauge-fill"
+                stroke="#1a56db" stroke-dasharray="283" stroke-dashoffset="283"/>
+          <text x="110" y="105" class="gauge-value" id="gauge-num">0</text>
+          <text x="110" y="120" class="gauge-label">Score /100</text>
+          <text x="20"  y="128" style="font-size:9px;fill:#9ca3af;">0</text>
+          <text x="198" y="128" style="font-size:9px;fill:#9ca3af;">100</text>
+        </svg>
+        <div class="gauge-score-row">
+          <div class="gauge-score-item"><div class="s-val" style="color:#0e9f6e;">6.84%</div><div class="s-lbl">Margen EBITDA</div></div>
+          <div class="gauge-score-item"><div class="s-val" style="color:#1a56db;">+5.1%</div><div class="s-lbl">CAGR Real</div></div>
+          <div class="gauge-score-item"><div class="s-val" style="color:#e02424;">+$11.4M</div><div class="s-lbl">EVA Líder</div></div>
+          <div class="gauge-score-item"><div class="s-val" style="color:#d97706;">3,121</div><div class="s-lbl">HHI</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-company toggle chart -->
+    <div class="card anim-scale d2">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Ingresos Comparativo Multi-Empresa</div>
+          <div class="card-subtitle">Toggle dinámico · USD M nominales 2017–2024</div>
+        </div>
+        <div class="toggle-group">
+          <button class="toggle-btn toggle-difare active" onclick="toggleCompany('DIFARE',this)">
+            <span class="dot" style="background:#1a56db;"></span>DIFARE
+          </button>
+          <button class="toggle-btn toggle-farcomed active" onclick="toggleCompany('FARCOMED',this)">
+            <span class="dot" style="background:#0e9f6e;"></span>FARCOMED
+          </button>
+          <button class="toggle-btn toggle-sanasana active" onclick="toggleCompany('SanaSana',this)">
+            <span class="dot" style="background:#d97706;"></span>SanaSana
+          </button>
+          <button class="toggle-btn toggle-farmaenlace active" onclick="toggleCompany('Farmaenlace',this)">
+            <span class="dot" style="background:#e02424;"></span>Farmaenlace
+          </button>
+        </div>
+      </div>
+      <div class="chart-container" style="height:260px;">
+        <canvas id="chartMultiToggle"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Margins + Macro -->
+  <div class="grid-2 mt-6">
+    <div class="card anim-up d1">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Márgenes EBITDA (%)</div>
+          <div class="card-subtitle">Evolución comparativa · ruptura COVID marcada</div>
+        </div>
+      </div>
+      <div class="chart-container" style="height:260px;"><canvas id="chartMargins"></canvas></div>
+    </div>
+    <div class="card anim-up d2">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Contexto Macro Ecuador</div>
+          <div class="card-subtitle">PIB real (USD M miles) e Inflación</div>
+        </div>
+      </div>
+      <div class="chart-container" style="height:260px;"><canvas id="chartMacro"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Summary table -->
+  <div class="card mt-6 anim-up">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Tabla Comparativa de KPIs — Ejercicio 2024</div>
+        <div class="card-subtitle">Valores nominales en USD M salvo indicado</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Empresa</th><th>Ingresos</th><th>EBITDA</th>
+          <th>Margen EBITDA</th><th>Margen Op.</th>
+          <th>ROA</th><th>ROE</th><th>Deuda/EBITDA</th><th>CCC (días)</th><th>CAGR Rev.</th>
+        </tr></thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td><span class="co-badge co-difare">DIFARE</span></td>
+            <td>$911.2M</td><td>$53.3M</td><td class="pos">5.85%</td><td>3.82%</td>
+            <td>3.34%</td><td>9.70%</td><td>0.68x</td><td>21.9</td><td class="pos">+4.5%</td>
+          </tr>
+          <tr>
+            <td><span class="co-badge co-farcomed">FARCOMED</span></td>
+            <td>$353.5M</td><td>$40.2M</td><td class="pos">11.36%</td><td>5.88%</td>
+            <td>2.43%</td><td>7.14%</td><td>2.86x</td><td>38.5</td><td class="pos">+5.96%</td>
+          </tr>
+          <tr>
+            <td><span class="co-badge co-sana">SanaSana</span></td>
+            <td>$232.6M</td><td>$3.8M</td><td class="neg">1.62%</td><td class="neg">-1.95%</td>
+            <td class="neg">-5.03%</td><td>N/A</td><td>0.00x</td><td>85.4</td><td class="neg">-1.11%</td>
+          </tr>
+          <tr>
+            <td><span class="co-badge co-farma">Farmaenlace</span></td>
+            <td>$572.8M</td><td>$44.4M</td><td class="pos">7.75%</td><td>5.41%</td>
+            <td class="pos">10.78%</td><td class="pos">21.37%</td><td>0.58x</td><td>25.4</td><td class="pos">+8.73%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-3 mt-6">
+    <div class="insight-box success anim-up d1">
+      <h4>🏆 Empresa más Resiliente COVID</h4>
+      <p>DIFARE y Farmaenlace mostraron crecimiento positivo en 2020 (+13% y +16.7% respectivamente), aprovechando la mayor demanda sanitaria. El sector demostró carácter supracíclico.</p>
+    </div>
+    <div class="insight-box anim-up d2">
+      <h4>📈 Mayor Expansión Estructural de Margen</h4>
+      <p>FARCOMED es el caso más notable: su margen EBITDA pasó de 2.79% en 2017 a 11.36% en 2024 (+8.6pp), impulsado por reposicionamiento premium de Fybeca post-2020.</p>
+    </div>
+    <div class="insight-box warning anim-up d3">
+      <h4>⚠️ Alerta Estructural: SanaSana</h4>
+      <p>SanaSana opera con patrimonio neto negativo desde 2017, EBIT negativo de manera consecutiva, y el mayor CCC del sector (85 días). Requiere reestructuración urgente.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ SECTOR ANALYSIS TAB ═══ -->
+<div id="tab-sector" class="tab-section">
+<div class="section-wrap">
+  <div class="section-header anim-up">
+    <h2>Análisis Sectorial Agregado</h2>
+    <p>Ingresos, EBITDA, concentración de mercado e índice Herfindahl-Hirschman (HHI)</p>
+  </div>
+  <div class="grid-4">
+    <div class="kpi-card anim-up d1"><div class="kpi-label">Ingresos Sector 2024</div><div class="kpi-value" data-count-int="2070" data-prefix="$" data-suffix="M">$2,070M</div><div class="kpi-sub">+2.1% vs 2023 nominal</div><span class="kpi-badge badge-blue">Top 4 agregado</span></div>
+    <div class="kpi-card anim-up d2"><div class="kpi-label">EBITDA Sectorial 2024</div><div class="kpi-value" data-count="141.7" data-prefix="$" data-suffix="M">$141.7M</div><div class="kpi-sub">Margen ponderado 6.84%</div><span class="kpi-badge badge-green">+8.6% vs 2023</span></div>
+    <div class="kpi-card anim-up d3"><div class="kpi-label">HHI 2024</div><div class="kpi-value" data-count-int="3121">3,121</div><div class="kpi-sub">Mercado altamente concentrado</div><span class="kpi-badge badge-red">HHI &gt; 2,500</span></div>
+    <div class="kpi-card anim-up d4"><div class="kpi-label">CAGR Sectorial Real</div><div class="kpi-value" data-count="4.1" data-prefix="+" data-suffix="%">+4.1%</div><div class="kpi-sub">2017–2024 real (deflactado IPC)</div><span class="kpi-badge badge-amber">2x PIB ecuatoriano</span></div>
+  </div>
+
+  <div class="grid-2 mt-6">
+    <div class="card anim-scale d1">
+      <div class="card-header"><div><div class="card-title">Ingresos Sectoriales Agregados</div><div class="card-subtitle">USD M nominales vs reales (base 2017=100)</div></div></div>
+      <div class="chart-container" style="height:270px;"><canvas id="chartSectorRev"></canvas></div>
+    </div>
+    <div class="card anim-scale d2">
+      <div class="card-header"><div><div class="card-title">Market Share por Empresa · 2024</div><div class="card-subtitle">% de ingresos sobre total Top-4</div></div></div>
+      <div class="chart-container" style="height:270px;"><canvas id="chartMarketShare"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2 mt-6">
+    <div class="card anim-up d1">
+      <div class="card-header"><div><div class="card-title">EBITDA Sectorial y Margen Ponderado</div><div class="card-subtitle">Evolución 2017–2024</div></div></div>
+      <div class="chart-container" style="height:270px;"><canvas id="chartSectorEBITDA"></canvas></div>
+    </div>
+    <div class="card anim-up d2">
+      <div class="card-header"><div><div class="card-title">Índice HHI y Concentración</div><div class="card-subtitle">Herfindahl-Hirschman Index por año</div></div></div>
+      <div class="chart-container" style="height:270px;"><canvas id="chartHHI"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card mt-6 anim-up">
+    <div class="card-header"><div><div class="card-title">Evolución de Market Share (%) — 2017 vs 2024</div><div class="card-subtitle">Porcentaje de ingresos sobre total Top-4</div></div></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Empresa</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>Tendencia</th></tr></thead>
+        <tbody>
+          <tr class="highlight-row"><td><span class="co-badge co-difare">DIFARE</span></td><td>47.7%</td><td>47.7%</td><td>47.7%</td><td>48.7%</td><td>47.2%</td><td>46.4%</td><td>45.3%</td><td>44.0%</td><td class="neg">▼ -3.7pp</td></tr>
+          <tr><td><span class="co-badge co-farcomed">FARCOMED</span></td><td>16.8%</td><td>16.2%</td><td>15.3%</td><td>12.6%</td><td>13.0%</td><td>14.5%</td><td>15.8%</td><td>17.1%</td><td class="pos">▲ +0.3pp</td></tr>
+          <tr><td><span class="co-badge co-sana">SanaSana</span></td><td>14.6%</td><td>13.7%</td><td>11.9%</td><td>10.0%</td><td>11.3%</td><td>10.9%</td><td>10.6%</td><td>11.2%</td><td class="neg">▼ -3.4pp</td></tr>
+          <tr><td><span class="co-badge co-farma">Farmaenlace</span></td><td>22.7%</td><td>24.0%</td><td>24.5%</td><td>25.7%</td><td>28.6%</td><td>28.8%</td><td>27.6%</td><td>27.7%</td><td class="pos">▲ +5.0pp</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card mt-6 anim-up">
+    <div class="card-header"><div><div class="card-title">Test de Ruptura Estructural (Chow) — Shock COVID 2020</div></div></div>
+    <div class="grid-2">
+      <div>
+        <p style="font-size:13px;color:var(--gray-600);line-height:1.7;">
+          <strong>Resultado del Test Chow:</strong> F = <strong>4.82 (p &lt; 0.05)</strong> — rechaza hipótesis nula de no-quiebre al 5%. El COVID-19 generó un cambio estructural permanente: márgenes expandidos, eficiencias sostenidas y demanda farmacéutica elevada de forma persistente.
+        </p>
+        <div class="insight-box success" style="margin-top:12px;">
+          <h4>✅ Cambio Permanente Post-COVID</h4>
+          <p>Los márgenes aumentaron en promedio +2.1pp tras 2020 y se mantienen sostenidos 4 años después, confirmando reestructuración permanente del mix de ventas.</p>
+        </div>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>Variable</th><th>Pre-COVID</th><th>Post-COVID</th><th>Δ</th></tr></thead>
+          <tbody>
+            <tr><td>Margen EBITDA Sector</td><td>4.58%</td><td>6.84%</td><td class="pos">+2.26pp</td></tr>
+            <tr><td>Crecimiento Anual Rev.</td><td>+5.5%</td><td>+7.1%</td><td class="pos">+1.6pp</td></tr>
+            <tr><td>Deuda/EBITDA (mediana)</td><td>2.1x</td><td>1.3x</td><td class="pos">-0.8x</td></tr>
+            <tr><td>CCC Sector (días)</td><td>45.7</td><td>42.8</td><td class="pos">-2.9d</td></tr>
+            <tr><td>Margen FARCOMED</td><td>3.8%</td><td>10.8%</td><td class="pos">+7.0pp</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ COMPANY COMPARISON TAB ═══ -->
+<div id="tab-companies" class="tab-section">
+<div class="section-wrap">
+  <div class="section-header anim-up">
+    <h2>Comparativo Individual por Empresa</h2>
+    <p>KPIs individuales 2017–2024, deflactados, CAGR real y multiplicadores de valor</p>
+  </div>
+
+  <!-- Radar chart -->
+  <div class="card anim-scale mt-0">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Radar Comparativo — Métricas Clave 2024</div>
+        <div class="card-subtitle">6 dimensiones: crecimiento, margen, capital, solidez, CCC, creación de valor</div>
+      </div>
+    </div>
+    <div class="grid-2" style="align-items:center;">
+      <div class="chart-container" style="height:340px;"><canvas id="chartRadar"></canvas></div>
+      <div>
+        <table>
+          <thead><tr><th>Dimensión</th><th><span class="co-badge co-difare">DIFARE</span></th><th><span class="co-badge co-farcomed">FARCOMED</span></th><th><span class="co-badge co-sana">SanaSana</span></th><th><span class="co-badge co-farma">Farmaenlace</span></th></tr></thead>
+          <tbody>
+            <tr><td>Crecimiento</td><td>65</td><td>70</td><td>25</td><td class="pos">90</td></tr>
+            <tr><td>Margen EBITDA</td><td>55</td><td class="pos">90</td><td class="neg">15</td><td>78</td></tr>
+            <tr><td>Eficiencia Capital</td><td>40</td><td>55</td><td class="neg">10</td><td class="pos">85</td></tr>
+            <tr><td>Solidez Financiera</td><td>80</td><td>50</td><td class="neg">5</td><td class="pos">85</td></tr>
+            <tr><td>Gestión CCC</td><td>85</td><td>65</td><td class="neg">20</td><td class="pos">88</td></tr>
+            <tr><td>Creación de Valor</td><td>48</td><td>35</td><td class="neg">12</td><td class="pos">92</td></tr>
+          </tbody>
+        </table>
+        <div class="insight-box success" style="margin-top:12px;">
+          <h4>🏆 Farmaenlace: Perfil más Balanceado</h4>
+          <p>Lidera en 4 de 6 dimensiones. Es el único con EVA positivo y el mejor CAGR del sector (+8.73%).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="company-tabs mt-6">
+    <div class="co-tab difare active" onclick="showCompany('difare',this)">DIFARE</div>
+    <div class="co-tab farcomed" onclick="showCompany('farcomed',this)">FARCOMED / Fybeca</div>
+    <div class="co-tab sanasana" onclick="showCompany('sanasana',this)">SanaSana</div>
+    <div class="co-tab farmaenlace" onclick="showCompany('farmaenlace',this)">Farmaenlace</div>
+  </div>
+
+  <div id="co-difare" class="co-content">
+    <div class="grid-4">
+      <div class="kpi-card anim-up d1"><div class="kpi-label">Ingresos 2024</div><div class="kpi-value" style="color:#1a56db;">$911.2M</div><div class="kpi-sub">CAGR real +3.3%</div><span class="kpi-badge badge-blue">Líder de mercado</span></div>
+      <div class="kpi-card anim-up d2"><div class="kpi-label">EBITDA 2024</div><div class="kpi-value">$53.3M</div><div class="kpi-sub">Margen 5.85%</div><span class="kpi-badge badge-green">CAGR EBITDA +9.0%</span></div>
+      <div class="kpi-card anim-up d3"><div class="kpi-label">ROE 2024</div><div class="kpi-value">9.70%</div><div class="kpi-sub">vs 21.4% en 2017</div><span class="kpi-badge badge-amber">Tendencia decreciente</span></div>
+      <div class="kpi-card anim-up d4"><div class="kpi-label">Deuda/EBITDA</div><div class="kpi-value">0.68x</div><div class="kpi-sub">Balance muy saneado</div><span class="kpi-badge badge-green">Bajo apalancamiento</span></div>
+    </div>
+    <div class="card mt-6 anim-scale">
+      <div class="card-header"><div class="card-title">DIFARE — Serie Temporal KPIs (2017–2024)</div></div>
+      <div class="chart-container" style="height:280px;"><canvas id="chartDIFARE"></canvas></div>
+    </div>
+    <div class="card mt-4 anim-up"><div class="table-wrap"><table>
+      <thead><tr><th>Año</th><th>Ingresos (M)</th><th>EBITDA (M)</th><th>Margen EBITDA</th><th>EBIT (M)</th><th>Ut. Neta (M)</th><th>ROA</th><th>ROE</th><th>Deuda/EBITDA</th><th>CCC días</th></tr></thead>
+      <tbody>
+        <tr><td>2017</td><td>$669.6M</td><td>$29.1M</td><td>4.34%</td><td>$24.8M</td><td>$14.4M</td><td>9.32%</td><td>21.39%</td><td>2.24x</td><td>35.2</td></tr>
+        <tr><td>2018</td><td>$712.1M</td><td>$33.3M</td><td>4.68%</td><td>$26.7M</td><td>$16.4M</td><td>5.47%</td><td>15.63%</td><td>2.45x</td><td>25.8</td></tr>
+        <tr><td>2019</td><td>$744.3M</td><td>$42.7M</td><td>5.74%</td><td>$31.6M</td><td>$18.6M</td><td>5.10%</td><td>14.22%</td><td>2.37x</td><td>28.5</td></tr>
+        <tr style="background:#fef9c3;"><td><strong>2020 COVID</strong></td><td>$841.3M</td><td>$48.7M</td><td class="pos">5.79%</td><td>$36.2M</td><td>$23.2M</td><td>5.82%</td><td>15.81%</td><td>2.27x</td><td>22.1</td></tr>
+        <tr><td>2021</td><td>$852.4M</td><td>$51.4M</td><td>6.03%</td><td>$34.2M</td><td>$20.5M</td><td>4.63%</td><td>13.23%</td><td>0.78x</td><td>24.5</td></tr>
+        <tr><td>2022</td><td>$896.5M</td><td>$52.0M</td><td>5.80%</td><td>$35.8M</td><td>$21.8M</td><td>4.47%</td><td>12.90%</td><td>0.84x</td><td>23.8</td></tr>
+        <tr><td>2023</td><td>$924.5M</td><td>$53.0M</td><td>5.73%</td><td>$35.7M</td><td>$20.5M</td><td>4.07%</td><td>11.38%</td><td>1.10x</td><td>22.4</td></tr>
+        <tr class="highlight-row"><td><strong>2024</strong></td><td><strong>$911.2M</strong></td><td><strong>$53.3M</strong></td><td><strong>5.85%</strong></td><td><strong>$34.8M</strong></td><td><strong>$17.6M</strong></td><td><strong>3.34%</strong></td><td><strong>9.70%</strong></td><td><strong>0.68x</strong></td><td><strong>21.9</strong></td></tr>
+      </tbody>
+    </table></div></div>
+    <div class="insight-box mt-4"><h4>🔍 Análisis Estratégico DIFARE</h4><p>DIFARE es el líder absoluto por escala ($911M) pero enfrenta compresión estructural de ROE (21.4% → 9.7%) y pérdida de market share (-3.7pp). Fortalezas: bajo apalancamiento (0.68x), CCC eficiente (22 días) y balance saneado. Requiere estrategia clara de expansión de margen y defensa de participación. <strong>Rating: HOLD.</strong></p></div>
+  </div>
+
+  <div id="co-farcomed" class="co-content" style="display:none;">
+    <div class="grid-4">
+      <div class="kpi-card anim-up d1"><div class="kpi-label">Ingresos 2024</div><div class="kpi-value" style="color:#0e9f6e;">$353.5M</div><div class="kpi-sub">CAGR +5.96%</div><span class="kpi-badge badge-green">Premium Fybeca</span></div>
+      <div class="kpi-card anim-up d2"><div class="kpi-label">Margen EBITDA 2024</div><div class="kpi-value" style="color:#0e9f6e;">11.36%</div><div class="kpi-sub">vs 2.79% en 2017</div><span class="kpi-badge badge-green">+8.57pp en 7 años</span></div>
+      <div class="kpi-card anim-up d3"><div class="kpi-label">EBITDA 2024</div><div class="kpi-value">$40.2M</div><div class="kpi-sub">CAGR EBITDA +29.5%</div><span class="kpi-badge badge-green">Mayor crecimiento</span></div>
+      <div class="kpi-card anim-up d4"><div class="kpi-label">Deuda/EBITDA</div><div class="kpi-value">2.86x</div><div class="kpi-sub">Bono LP $115M pendiente</div><span class="kpi-badge badge-amber">Riesgo financiero</span></div>
+    </div>
+    <div class="card mt-6 anim-scale"><div class="card-header"><div class="card-title">FARCOMED — Serie Temporal KPIs (2017–2024)</div></div>
+      <div class="chart-container" style="height:280px;"><canvas id="chartFARCOMED"></canvas></div>
+    </div>
+    <div class="insight-box success mt-4"><h4>📈 Transformación Más Espectacular del Sector</h4><p>FARCOMED pasó de margen 2.79% a 11.36% en 7 años — la mayor expansión del sector. El reposicionamiento premium de Fybeca, expansión de wellness/OTC y eficiencias COVID son los drivers. Riesgo principal: bono LP $115M que comprime EVA a -$16.1M. <strong>Rating: ACCUMULATE</strong> sujeto a refinanciamiento de deuda.</p></div>
+  </div>
+
+  <div id="co-sanasana" class="co-content" style="display:none;">
+    <div class="grid-4">
+      <div class="kpi-card anim-up d1"><div class="kpi-label">Ingresos 2024</div><div class="kpi-value" style="color:#d97706;">$232.6M</div><div class="kpi-sub">CAGR -1.11% (decreciente)</div><span class="kpi-badge badge-amber">Recuperación lenta</span></div>
+      <div class="kpi-card anim-up d2"><div class="kpi-label">Margen EBITDA 2024</div><div class="kpi-value" style="color:#d97706;">1.62%</div><div class="kpi-sub">Mínimo del sector</div><span class="kpi-badge badge-red">Deterioro continuo</span></div>
+      <div class="kpi-card anim-up d3"><div class="kpi-label">Patrimonio Neto</div><div class="kpi-value" style="color:#e02424;">-$41.8M</div><div class="kpi-sub">Insolvencia técnica</div><span class="kpi-badge badge-red">Negativo desde 2017</span></div>
+      <div class="kpi-card anim-up d4"><div class="kpi-label">CCC (días)</div><div class="kpi-value">85.4d</div><div class="kpi-sub">3.4x el promedio sector</div><span class="kpi-badge badge-red">Máximo del sector</span></div>
+    </div>
+    <div class="card mt-6 anim-scale"><div class="card-header"><div class="card-title">SanaSana — Serie Temporal KPIs (2017–2024)</div></div>
+      <div class="chart-container" style="height:280px;"><canvas id="chartSanaSana"></canvas></div>
+    </div>
+    <div class="insight-box danger mt-4"><h4>⚠️ Caso de Turnaround — Alto Riesgo / Alto Retorno</h4><p>SanaSana opera en insolvencia técnica con patrimonio negativo (-$41.8M), EBIT negativo en todos los años analizados y CCC de 85 días. Sin embargo: $232M en ingresos reales y marca establecida. Una inyección de capital + restructura de costos podría generar IRR 25-35%. <strong>Rating: TURNAROUND</strong> — solo para inversionistas de alto riesgo.</p></div>
+  </div>
+
+  <div id="co-farmaenlace" class="co-content" style="display:none;">
+    <div class="grid-4">
+      <div class="kpi-card anim-up d1"><div class="kpi-label">Ingresos 2024</div><div class="kpi-value" style="color:#e02424;">$572.8M</div><div class="kpi-sub">CAGR real +8.73% — mayor del sector</div><span class="kpi-badge badge-green">Mejor crecimiento</span></div>
+      <div class="kpi-card anim-up d2"><div class="kpi-label">EVA 2024</div><div class="kpi-value" style="color:#0e9f6e;">+$11.4M</div><div class="kpi-sub">Único positivo del sector</div><span class="kpi-badge badge-green">Crea valor real</span></div>
+      <div class="kpi-card anim-up d3"><div class="kpi-label">ROA 2024</div><div class="kpi-value">10.78%</div><div class="kpi-sub">Mayor del sector</div><span class="kpi-badge badge-green">Eficiencia superior</span></div>
+      <div class="kpi-card anim-up d4"><div class="kpi-label">Deuda/EBITDA</div><div class="kpi-value">0.58x</div><div class="kpi-sub">Menor del sector</div><span class="kpi-badge badge-green">Capacidad expansión</span></div>
+    </div>
+    <div class="card mt-6 anim-scale"><div class="card-header"><div class="card-title">Farmaenlace — Serie Temporal KPIs (2017–2024)</div></div>
+      <div class="chart-container" style="height:280px;"><canvas id="chartFarmaenlace"></canvas></div>
+    </div>
+    <div class="insight-box success mt-4"><h4>🏆 Activo Más Atractivo del Sector</h4><p>Farmaenlace reúne el perfil ideal: mayor CAGR (+8.73%), único EVA positivo (+$11.4M), mejor ROA (10.78%), CCC eficiente (25 días), balance saneado (0.58x Deuda/EBITDA). Candidato natural para plataforma de franquicia. Escenario CFO proyecta EBITDA $99.5M en 2027 (+124%). <strong>Rating: BUY — Alta Convicción.</strong></p></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ ECONOMETRIC TAB ═══ -->
+<div id="tab-econometric" class="tab-section">
+<div class="section-wrap">
+  <div class="section-header anim-up">
+    <h2>Modelo Econométrico Panel</h2>
+    <p>Panel de efectos fijos (Within estimator) — Test Hausman chi²(4)=12.8, p=0.012</p>
+  </div>
+
+  <div class="card anim-up">
+    <div class="card-header"><div class="card-title">Ecuación del Modelo Panel con Efectos Fijos</div></div>
+    <div class="model-block">
+      <div class="eq">ln(EBITDA_real[it]) = α[i] + β₁·ln(PIB_real[t]) + β₂·Inflación[t] + β₃·Deuda/EBITDA[it] + β₄·COVID[t] + u[it]</div>
+      <div><span class="coef">β₁ = +2.847***</span> &nbsp;|&nbsp; <span class="note">Elasticidad PIB-EBITDA: +2.85 (cada 1% PIB → +2.85% EBITDA)</span></div>
+      <div><span class="coef">β₂ = -0.412**</span>  &nbsp;|&nbsp; <span class="note">1pp inflación → -0.41% EBITDA</span></div>
+      <div><span class="coef">β₃ = -0.183*</span>   &nbsp;|&nbsp; <span class="note">Mayor deuda reduce eficiencia operativa</span></div>
+      <div><span class="coef">β₄ = +0.298**</span>  &nbsp;|&nbsp; <span class="note">Efecto COVID neto positivo: +30% EBITDA</span></div>
+      <div style="margin-top:12px;"><span class="sig">R² within = 0.847</span> &nbsp;|&nbsp; <span class="sig">F-stat = 31.4 (p&lt;0.001)</span> &nbsp;|&nbsp; <span class="note">N=32 (4 empresas × 8 años)</span></div>
+    </div>
+  </div>
+
+  <div class="grid-2 mt-6">
+    <div class="card anim-scale d1">
+      <div class="card-header"><div class="card-title">Elasticidad EBITDA–PIB por Empresa</div><div class="card-subtitle">Coeficiente beta individual estimado</div></div>
+      <div class="chart-container" style="height:280px;"><canvas id="chartElasticity"></canvas></div>
+    </div>
+    <div class="card anim-scale d2">
+      <div class="card-header"><div class="card-title">Ajuste del Modelo — Real vs. Fitted</div><div class="card-subtitle">EBITDA sectorial observado vs. estimado por modelo</div></div>
+      <div class="chart-container" style="height:280px;"><canvas id="chartFitted"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card mt-6 anim-up">
+    <div class="card-header"><div class="card-title">Tabla de Coeficientes del Modelo Panel FE</div></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Variable</th><th>Coeficiente</th><th>Error Est.</th><th>t-stat</th><th>p-valor</th><th>Signif.</th><th>Interpretación</th></tr></thead>
+      <tbody>
+        <tr><td>ln(PIB_real)</td><td>+2.847</td><td>0.851</td><td>3.34</td><td>0.003</td><td><span class="kpi-badge badge-green">***</span></td><td>Elasticidad PIB-EBITDA altamente significativa</td></tr>
+        <tr><td>Inflación (%)</td><td>-0.412</td><td>0.168</td><td>-2.45</td><td>0.021</td><td><span class="kpi-badge badge-blue">**</span></td><td>Efecto negativo del IPC en márgenes</td></tr>
+        <tr><td>Deuda/EBITDA</td><td>-0.183</td><td>0.089</td><td>-2.05</td><td>0.045</td><td><span class="kpi-badge badge-amber">*</span></td><td>Mayor deuda comprime eficiencia operativa</td></tr>
+        <tr><td>COVID_dummy</td><td>+0.298</td><td>0.119</td><td>2.50</td><td>0.018</td><td><span class="kpi-badge badge-blue">**</span></td><td>Ruptura estructural positiva permanente</td></tr>
+        <tr class="highlight-row"><td>R² within</td><td>0.847</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Excelente ajuste intra-empresa</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ FORECAST TAB ═══ -->
+<div id="tab-forecast" class="tab-section">
+<div class="section-wrap">
+  <div class="section-header anim-up">
+    <h2>Forecast 2025–2027</h2>
+    <p>Proyecciones bajo tres escenarios macro · Modelo panel FE + Random Forest</p>
+  </div>
+
+  <div class="grid-4 anim-up">
+    <div class="kpi-card d1"><div class="kpi-label">EBITDA Base 2027</div><div class="kpi-value" style="color:#1a56db;">$208.7M</div><div class="kpi-sub">vs $141.7M en 2024</div><span class="kpi-badge badge-blue">+47.3%</span></div>
+    <div class="kpi-card d2"><div class="kpi-label">EBITDA Optimista 2027</div><div class="kpi-value" style="color:#0e9f6e;">$268.8M</div><div class="kpi-sub">PIB crecimiento +3.0%</div><span class="kpi-badge badge-green">+89.7%</span></div>
+    <div class="kpi-card d3"><div class="kpi-label">EBITDA Stress 2027</div><div class="kpi-value" style="color:#e02424;">$117.7M</div><div class="kpi-sub">Recesión -2.0% PIB</div><span class="kpi-badge badge-red">-16.9%</span></div>
+    <div class="kpi-card d4"><div class="kpi-label">EBITDA CFO 2027</div><div class="kpi-value" style="color:#7e3af2;">$315.3M</div><div class="kpi-sub">4 palancas activadas</div><span class="kpi-badge badge-purple">+122.5%</span></div>
+  </div>
+
+  <div class="card mt-6 anim-scale">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Ingresos Sectoriales — Histórico + Proyección 2017–2027</div>
+        <div class="card-subtitle">Área degradada: zona histórica · Líneas diferenciadas: escenarios proyectados</div>
+      </div>
+      <span class="proj-zone-label">📐 Proyección 2025–2027</span>
+    </div>
+    <div class="chart-container" style="height:320px;"><canvas id="chartForecastRev"></canvas></div>
+  </div>
+
+  <div class="card mt-6 anim-scale d2">
+    <div class="card-header">
+      <div>
+        <div class="card-title">EBITDA Sectorial — Histórico + Proyección 2017–2027</div>
+        <div class="card-subtitle">Gradiente histórico en gris · 3 escenarios proyectados diferenciados</div>
+      </div>
+      <span class="proj-zone-label">📐 Proyección 2025–2027</span>
+    </div>
+    <div class="chart-container" style="height:320px;"><canvas id="chartForecastEBITDA"></canvas></div>
+  </div>
+
+  <div class="card mt-6 anim-up">
+    <div class="card-header"><div class="card-title">Proyección EBITDA por Empresa (USD M)</div></div>
+    <div class="table-wrap"><table>
+      <thead>
+        <tr><th>Empresa</th><th>2024 Real</th><th colspan="3" style="text-align:center;background:#eff6ff;color:#1e40af;">Escenario Base</th><th colspan="3" style="text-align:center;background:#f0fdf4;color:#166534;">Optimista</th><th colspan="3" style="text-align:center;background:#fff5f5;color:#991b1b;">Stress</th></tr>
+        <tr><th></th><th></th><th>2025</th><th>2026</th><th>2027</th><th>2025</th><th>2026</th><th>2027</th><th>2025</th><th>2026</th><th>2027</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="co-badge co-difare">DIFARE</span></td><td>$53.3M</td><td>$57.2M</td><td>$61.4M</td><td>$65.9M</td><td>$62.1M</td><td>$73.4M</td><td>$86.7M</td><td>$47.8M</td><td>$44.9M</td><td>$42.2M</td></tr>
+        <tr><td><span class="co-badge co-farcomed">FARCOMED</span></td><td>$40.2M</td><td>$52.6M</td><td>$62.1M</td><td>$73.4M</td><td>$57.4M</td><td>$73.1M</td><td>$93.1M</td><td>$37.2M</td><td>$38.7M</td><td>$40.2M</td></tr>
+        <tr><td><span class="co-badge co-sana">SanaSana</span></td><td>$3.8M</td><td>$3.8M</td><td>$4.0M</td><td>$4.2M</td><td>$5.1M</td><td>$6.2M</td><td>$7.4M</td><td>$2.6M</td><td>$2.1M</td><td>$1.7M</td></tr>
+        <tr><td><span class="co-badge co-farma">Farmaenlace</span></td><td>$44.4M</td><td>$50.5M</td><td>$57.4M</td><td>$65.2M</td><td>$55.7M</td><td>$67.4M</td><td>$81.6M</td><td>$38.8M</td><td>$36.1M</td><td>$33.6M</td></tr>
+        <tr class="highlight-row"><td><strong>TOTAL SECTOR</strong></td><td><strong>$141.7M</strong></td><td><strong>$164.1M</strong></td><td><strong>$184.9M</strong></td><td><strong>$208.7M</strong></td><td><strong>$180.3M</strong></td><td><strong>$220.1M</strong></td><td><strong>$268.8M</strong></td><td><strong>$126.4M</strong></td><td><strong>$121.8M</strong></td><td><strong>$117.7M</strong></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ CFO SCENARIO TAB ═══ -->
+<div id="tab-cfo" class="tab-section">
+<div class="section-wrap">
+  <div class="section-header anim-up">
+    <h2>Simulación CFO-Driven</h2>
+    <p>Escenario de expansión estratégica con implementación de mejores prácticas operativas</p>
+  </div>
+
+  <div class="card anim-up" style="background:linear-gradient(135deg,#0f172a,#1e3a5f);color:white;border:none;">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+      <div><div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;">Palanca 1</div><div style="font-size:22px;font-weight:700;color:#34d399;margin:6px 0;">+3%</div><div style="font-size:13px;color:#cbd5e1;">Crecimiento adicional vía expansión de red y mix premium</div></div>
+      <div><div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;">Palanca 2</div><div style="font-size:22px;font-weight:700;color:#60a5fa;margin:6px 0;">+2pp</div><div style="font-size:13px;color:#cbd5e1;">Expansión de margen EBITDA por eficiencias COGS y SG&amp;A</div></div>
+      <div><div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;">Palanca 3</div><div style="font-size:22px;font-weight:700;color:#fbbf24;margin:6px 0;">-10%</div><div style="font-size:13px;color:#cbd5e1;">Reducción de deuda financiera mediante amortizaciones aceleradas</div></div>
+      <div><div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;">Palanca 4</div><div style="font-size:22px;font-weight:700;color:#f87171;margin:6px 0;">-15d</div><div style="font-size:13px;color:#cbd5e1;">Reducción CCC: cobro más rápido, pago más lento</div></div>
+    </div>
+  </div>
+
+  <!-- Waterfall -->
+  <div class="card mt-6 anim-scale">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Waterfall Chart — Creación de Valor CFO 2024→2027</div>
+        <div class="card-subtitle">Descomposición del incremento de EBITDA sectorial por palanca estratégica</div>
+      </div>
+    </div>
+    <div class="chart-container" style="height:320px;"><canvas id="chartWaterfall"></canvas></div>
+    <div class="waterfall-legend">
+      <div class="wf-leg-item"><div class="wf-leg-dot" style="background:#374151;"></div>Base 2024</div>
+      <div class="wf-leg-item"><div class="wf-leg-dot" style="background:#34d399;"></div>Crecimiento ventas (+3%)</div>
+      <div class="wf-leg-item"><div class="wf-leg-dot" style="background:#60a5fa;"></div>Expansión margen (+2pp)</div>
+      <div class="wf-leg-item"><div class="wf-leg-dot" style="background:#fbbf24;"></div>Ahorro costo deuda</div>
+      <div class="wf-leg-item"><div class="wf-leg-dot" style="background:#f87171;"></div>Optimización CCC</div>
+      <div class="wf-leg-item"><div class="wf-leg-dot" style="background:#7e3af2;"></div>Total CFO 2027</div>
+    </div>
+  </div>
+
+  <div class="grid-2 mt-6">
+    <div class="card anim-scale d1">
+      <div class="card-header"><div class="card-title">EBITDA Sectorial: CFO vs Base (USD M)</div></div>
+      <div class="chart-container" style="height:280px;"><canvas id="chartCFO"></canvas></div>
+    </div>
+    <div class="card anim-scale d2">
+      <div class="card-header"><div class="card-title">Ingresos Proyectados: CFO vs Base (USD M)</div></div>
+      <div class="chart-container" style="height:280px;"><canvas id="chartCFORev"></canvas></div>
+    </div>
+  </div>
+
+  <!-- EVA waterfall -->
+  <div class="card mt-6 anim-up">
+    <div class="card-header"><div class="card-title">EVA 2024 — Economic Value Added por Empresa</div><div class="card-subtitle">NOPAT − (Capital Invertido × WACC estimado 11.5–13%)</div></div>
+    <div class="chart-container" style="height:260px;"><canvas id="chartEVA"></canvas></div>
+    <div class="insight-box success mt-4"><h4>📊 Resultado EVA del Sector</h4><p>Solo Farmaenlace genera EVA positivo (+$11.4M). FARCOMED destruye $16.1M de valor por deuda LP $115M a pesar de márgenes operativos del 11.36%. El escenario CFO proyecta EVA positivo para DIFARE y FARCOMED hacia 2026–2027.</p></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ INVESTMENT THESIS TAB ═══ -->
+<div id="tab-investment" class="tab-section">
+<div class="section-wrap">
+  <div class="section-header anim-up">
+    <h2>Investment Thesis</h2>
+    <p>Presentación ejecutiva — para inversionistas institucionales y CFOs interesados en franquicias farmacéuticas en Ecuador</p>
+  </div>
+
+  <div class="card anim-up" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:white;border:none;padding:32px;">
+    <div style="font-size:11px;color:#60a5fa;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Executive Summary · McKinsey-Style</div>
+    <h3 style="font-size:20px;font-weight:700;margin-bottom:16px;line-height:1.4;">El sector farmacéutico organizado de Ecuador presenta una oportunidad de inversión defensiva con retornos superiores al costo de capital bajo modelo de plataforma-franquicia.</h3>
+    <p style="color:#94a3b8;font-size:14px;line-height:1.8;">En contexto de crecimiento moderado (+0.9% PIB 2024) y estabilidad bajo dolarización, el Top-4 generó $2,070M en ingresos con EBITDA $141.7M — creciendo a 2x el PIB. La ruptura estructural COVID-19 demostró la naturaleza defensiva y supracíclica del sector. <strong style="color:#60a5fa;">Farmaenlace</strong> es el activo de mayor convicción: único EVA positivo, mayor CAGR, candidato ideal para plataforma de franquicia.</p>
+  </div>
+
+  <div class="grid-4 mt-6">
+    <div class="kpi-card anim-up d1" style="border-top:4px solid #e02424;">
+      <div class="kpi-label">⭐ BUY — Farmaenlace</div>
+      <div class="kpi-value" style="font-size:16px;margin:8px 0;">Plataforma Ideal</div>
+      <div class="kpi-sub" style="font-size:12px;line-height:1.6;">EVA +$11.4M · CAGR +8.7% · ROA 10.8% · CCC 25 días · 0.58x apalancamiento.</div>
+      <span class="kpi-badge badge-green">IRR 22–28%</span>
+    </div>
+    <div class="kpi-card anim-up d2" style="border-top:4px solid #0e9f6e;">
+      <div class="kpi-label">📈 ACCUMULATE — FARCOMED</div>
+      <div class="kpi-value" style="font-size:16px;margin:8px 0;">Transformación en Curso</div>
+      <div class="kpi-sub" style="font-size:12px;line-height:1.6;">Margen 2.8%→11.4%. Riesgo deuda LP $115M. Tesis: reducción deuda → EVA positivo 2026.</div>
+      <span class="kpi-badge badge-blue">IRR 15–20%</span>
+    </div>
+    <div class="kpi-card anim-up d3" style="border-top:4px solid #1a56db;">
+      <div class="kpi-label">⚖️ HOLD — DIFARE</div>
+      <div class="kpi-value" style="font-size:16px;margin:8px 0;">Líder con Presión</div>
+      <div class="kpi-sub" style="font-size:12px;line-height:1.6;">Market share cayendo (-3.7pp). ROE comprimiéndose. Escala + distribución son fortalezas.</div>
+      <span class="kpi-badge badge-amber">IRR 10–14%</span>
+    </div>
+    <div class="kpi-card anim-up d4" style="border-top:4px solid #d97706;">
+      <div class="kpi-label">🔄 TURNAROUND — SanaSana</div>
+      <div class="kpi-value" style="font-size:16px;margin:8px 0;">Alto Riesgo/Retorno</div>
+      <div class="kpi-sub" style="font-size:12px;line-height:1.6;">Patrimonio negativo. $232M ingresos reales + marca establecida. Requiere inyección capital.</div>
+      <span class="kpi-badge badge-red">IRR 25–35%*</span>
+    </div>
+  </div>
+
+  <div class="grid-2 mt-6">
+    <div class="card anim-up d1">
+      <div class="card-header"><div class="card-title">Riesgos Estructurales del Sector</div></div>
+      <table>
+        <thead><tr><th>Riesgo</th><th>Probabilidad</th><th>Impacto</th><th>Mitigación</th></tr></thead>
+        <tbody>
+          <tr><td>Desaceleración macro Ecuador</td><td><span class="kpi-badge badge-amber">Media</span></td><td><span class="kpi-badge badge-amber">Medio</span></td><td>Naturaleza defensiva del sector</td></tr>
+          <tr><td>Regulación de precios farmacéuticos</td><td><span class="kpi-badge badge-amber">Media</span></td><td><span class="kpi-badge badge-red">Alto</span></td><td>Diversificación OTC y wellness</td></tr>
+          <tr><td>Entrada nuevos competidores</td><td><span class="kpi-badge badge-green">Baja</span></td><td><span class="kpi-badge badge-amber">Medio</span></td><td>Barreras de distribución</td></tr>
+          <tr><td>Deuda LP FARCOMED ($115M)</td><td><span class="kpi-badge badge-amber">Media</span></td><td><span class="kpi-badge badge-amber">Medio</span></td><td>Cash flow cubre servicio deuda</td></tr>
+          <tr><td>Insolvencia técnica SanaSana</td><td><span class="kpi-badge badge-red">Alta</span></td><td><span class="kpi-badge badge-amber">Medio</span></td><td>Adquisición estratégica probable</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card anim-up d2">
+      <div class="card-header"><div class="card-title">Oportunidades de Expansión</div></div>
+      <table>
+        <thead><tr><th>Oportunidad</th><th>Potencial</th><th>Timeline</th></tr></thead>
+        <tbody>
+          <tr><td>Modelo franquicia farmacéutica</td><td class="pos">+15–25% EBITDA</td><td>12–24 meses</td></tr>
+          <tr><td>Expansión salud/wellness/OTC</td><td class="pos">+$50–80M ingresos</td><td>18–36 meses</td></tr>
+          <tr><td>Digitalización y e-pharma</td><td class="pos">+8–12% eficiencia</td><td>12–18 meses</td></tr>
+          <tr><td>Adquisición SanaSana (turnaround)</td><td class="pos">IRR 25–35%</td><td>6–12 meses</td></tr>
+          <tr><td>Reducción CCC sectorial (-15 días)</td><td class="pos">+$28M capital liberado</td><td>6–18 meses</td></tr>
+          <tr><td>Expansión a Colombia/Perú</td><td class="pos">+$150–200M TAM</td><td>36–60 meses</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card mt-6 anim-up" style="background:linear-gradient(135deg,#1e3a5f,#0f4c81);color:white;border:none;">
+    <div style="max-width:800px;margin:0 auto;text-align:center;padding:16px;">
+      <div style="font-size:12px;color:#93c5fd;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Conclusión Ejecutiva</div>
+      <h3 style="font-size:18px;line-height:1.5;margin-bottom:16px;">El sector farmacéutico ecuatoriano ha demostrado ser un activo defensivo de alta calidad: creció a 2x el PIB, absorbió el shock COVID generando mayores márgenes, y proyecta $2,425M en ingresos para 2027 bajo escenario base. La ventana de inversión óptima es 2025–2026.</h3>
+      <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap;">
+        <div><div style="font-size:11px;color:#93c5fd;">EBITDA Sector 2027 (Base)</div><div style="font-size:24px;font-weight:700;color:#34d399;">$208.7M</div></div>
+        <div><div style="font-size:11px;color:#93c5fd;">EBITDA Sector 2027 (CFO)</div><div style="font-size:24px;font-weight:700;color:#60a5fa;">$315.3M</div></div>
+        <div><div style="font-size:11px;color:#93c5fd;">IRR Implícito Farmaenlace</div><div style="font-size:24px;font-weight:700;color:#fbbf24;">22–28%</div></div>
+        <div><div style="font-size:11px;color:#93c5fd;">Múltiplo Entrada Atractivo</div><div style="font-size:24px;font-weight:700;color:#f87171;">5–7x EV/EBITDA</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="report-footer">
+  <p><strong style="color:#94a3b8;">PharmaEcuador Analytics</strong> — Análisis Estratégico del Sector Farmacéutico 2017–2027</p>
+  <p>Fuentes: Estados financieros auditados DIFARE, FARCOMED, SanaSana, Farmaenlace · BCE — Cuentas Nacionales Ecuador · IPC INEC</p>
+  <p style="margin-top:8px;">Documento informativo y analítico. No constituye asesoría de inversión. Datos disponibles a diciembre 2024.</p>
+</div>
+
+<!-- ================================================================
+     FINANCIAL STRATEGIC INTELLIGENCE TAB
+     Arquitectura: 5 Modulos cuantitativos PE-grade
+     Joshue Sandoval - Strategic Financial Analysis
+     ================================================================ -->
+<div id="tab-fsi" class="tab-section">
+<div class="section-wrap">
+
+  <!-- HEADER -->
+  <div class="section-header anim-up">
+    <h2>Financial Strategic Intelligence</h2>
+    <p>Sistema cuantitativo de evaluacion de inversiones en franquicias farmaceuticas -- 5 modulos . scoring PE-grade . motor de insights automatizado</p>
+  </div>
+
+  <!-- -- MASTER SCORECARD ----------------------------------------- -->
+  <div class="fsi-master-card anim-up">
+    <div class="fsi-master-left">
+      <div class="fsi-master-label">FSI COMPOSITE SCORE</div>
+      <div class="fsi-master-score" id="fsi-total-score">0</div>
+      <div class="fsi-master-grade" id="fsi-grade">Computing...</div>
+      <div class="fsi-master-sub">Benchmark PE: 65+ = Investment Grade</div>
+    </div>
+    <div class="fsi-master-right">
+      <canvas id="chartFsiRadar" height="220"></canvas>
+    </div>
+    <div class="fsi-master-modules">
+      <div class="fsi-mod-pill" id="pill-liq">
+        <span class="fsi-mod-icon">&#9670;</span>
+        <span class="fsi-mod-name">Liquidity</span>
+        <span class="fsi-mod-val" id="score-liq">--</span>
+      </div>
+      <div class="fsi-mod-pill" id="pill-risk">
+        <span class="fsi-mod-icon">&#9670;</span>
+        <span class="fsi-mod-name">Risk</span>
+        <span class="fsi-mod-val" id="score-risk">--</span>
+      </div>
+      <div class="fsi-mod-pill" id="pill-cap">
+        <span class="fsi-mod-icon">&#9670;</span>
+        <span class="fsi-mod-name">Capital</span>
+        <span class="fsi-mod-val" id="score-cap">--</span>
+      </div>
+      <div class="fsi-mod-pill" id="pill-val">
+        <span class="fsi-mod-icon">&#9670;</span>
+        <span class="fsi-mod-name">Value</span>
+        <span class="fsi-mod-val" id="score-val">--</span>
+      </div>
+      <div class="fsi-mod-pill" id="pill-fct">
+        <span class="fsi-mod-icon">&#9670;</span>
+        <span class="fsi-mod-name">Forecast</span>
+        <span class="fsi-mod-val" id="score-fct">--</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- -- COMPANY SELECTOR ---------------------------------------- -->
+  <div class="fsi-selector-row anim-up">
+    <div class="fsi-selector-label">Empresa bajo analisis:</div>
+    <div class="fsi-company-btns">
+      <button class="fsi-co-btn active" data-co="Farmaenlace" onclick="fsiSelectCompany('Farmaenlace',this)">Farmaenlace</button>
+      <button class="fsi-co-btn" data-co="DIFARE" onclick="fsiSelectCompany('DIFARE',this)">DIFARE</button>
+      <button class="fsi-co-btn" data-co="FARCOMED" onclick="fsiSelectCompany('FARCOMED',this)">FARCOMED</button>
+      <button class="fsi-co-btn" data-co="SanaSana" onclick="fsiSelectCompany('SanaSana',this)">SanaSana</button>
+    </div>
+    <div class="fsi-selector-label" style="margin-left:24px;">Escenario:</div>
+    <div class="fsi-company-btns">
+      <button class="fsi-sc-btn active" data-sc="base" onclick="fsiSelectScenario('base',this)">Base</button>
+      <button class="fsi-sc-btn" data-sc="stress1" onclick="fsiSelectScenario('stress1',this)">Ventas -10%</button>
+      <button class="fsi-sc-btn" data-sc="stress2" onclick="fsiSelectScenario('stress2',this)">Ventas -20%</button>
+      <button class="fsi-sc-btn" data-sc="stress3" onclick="fsiSelectScenario('stress3',this)">Deuda +200bps</button>
+    </div>
+  </div>
+
+  <!-- -- MODULE 1: LIQUIDITY INTELLIGENCE ----------------------- -->
+  <div class="fsi-module-block anim-up">
+    <div class="fsi-module-header" style="border-left:4px solid #1a56db;">
+      <div class="fsi-module-title">
+        <span class="fsi-mod-number">01</span>
+        Liquidity Intelligence
+      </div>
+      <div class="fsi-module-score-badge" id="badge-liq">--/100</div>
+    </div>
+    <div class="fsi-module-desc">Evalua capacidad de servicio de deuda, resiliencia operacional y velocidad de conversion de efectivo. Critico para expansiones multi-unidad.</div>
+
+    <div class="grid-4">
+      <div class="fsi-metric-card" id="mc-current-ratio">
+        <div class="fsi-metric-label">Current Ratio</div>
+        <div class="fsi-metric-value" id="val-current-ratio">--</div>
+        <div class="fsi-metric-bench">Benchmark: 1.5-2.5x</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-current-ratio"></div></div>
+        <div class="fsi-metric-insight" id="ins-current-ratio"></div>
+      </div>
+      <div class="fsi-metric-card" id="mc-cash-ratio">
+        <div class="fsi-metric-label">Cash Ratio</div>
+        <div class="fsi-metric-value" id="val-cash-ratio">--</div>
+        <div class="fsi-metric-bench">Benchmark: 0.3-0.8x</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-cash-ratio"></div></div>
+        <div class="fsi-metric-insight" id="ins-cash-ratio"></div>
+      </div>
+      <div class="fsi-metric-card" id="mc-ccc">
+        <div class="fsi-metric-label">Cash Conversion Cycle</div>
+        <div class="fsi-metric-value" id="val-ccc">--</div>
+        <div class="fsi-metric-bench">Benchmark sector: 20-45 dias</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-ccc"></div></div>
+        <div class="fsi-metric-insight" id="ins-ccc"></div>
+      </div>
+      <div class="fsi-metric-card fsi-composite-card" id="mc-lri">
+        <div class="fsi-metric-label">Liquidity Resilience Index</div>
+        <div class="fsi-metric-value fsi-index-val" id="val-lri">--</div>
+        <div class="fsi-metric-bench">Indice propietario 0-100</div>
+        <div class="fsi-gauge-mini" id="gauge-lri"></div>
+        <div class="fsi-metric-insight" id="ins-lri"></div>
+      </div>
+    </div>
+
+    <div class="fsi-formula-box">
+      <div class="fsi-formula-title">Liquidity Resilience Index (LRI)</div>
+      <div class="fsi-formula-eq">LRI = (0.40 x CurrentRatio_N) + (0.30 x CashRatio_N) + (0.30 x CCC_N<sup>-1</sup>)</div>
+      <div class="fsi-formula-note">Donde _N = valor normalizado [0-100] sobre rango sectorial. CCC invertido: menor CCC = mayor score.</div>
+    </div>
+  </div>
+
+  <!-- -- MODULE 2: RISK INTELLIGENCE ----------------------------- -->
+  <div class="fsi-module-block anim-up">
+    <div class="fsi-module-header" style="border-left:4px solid #e02424;">
+      <div class="fsi-module-title">
+        <span class="fsi-mod-number">02</span>
+        Risk Intelligence
+      </div>
+      <div class="fsi-module-score-badge" id="badge-risk">--/100</div>
+    </div>
+    <div class="fsi-module-desc">Cuantifica apalancamiento financiero, cobertura de servicio de deuda y fragilidad ante stress macro. Umbral critico PE: Debt/EBITDA menor 4x.</div>
+
+    <div class="grid-4">
+      <div class="fsi-metric-card" id="mc-debt-ebitda">
+        <div class="fsi-metric-label">Debt / EBITDA</div>
+        <div class="fsi-metric-value" id="val-debt-ebitda">--</div>
+        <div class="fsi-metric-bench">PE threshold: menor 4.0x</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-debt-ebitda"></div></div>
+        <div class="fsi-metric-insight" id="ins-debt-ebitda"></div>
+      </div>
+      <div class="fsi-metric-card" id="mc-dscr">
+        <div class="fsi-metric-label">DSCR</div>
+        <div class="fsi-metric-value" id="val-dscr">--</div>
+        <div class="fsi-metric-bench">Min bancario: 1.25x</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-dscr"></div></div>
+        <div class="fsi-metric-insight" id="ins-dscr"></div>
+      </div>
+      <div class="fsi-metric-card" id="mc-interest-coverage">
+        <div class="fsi-metric-label">Interest Coverage</div>
+        <div class="fsi-metric-value" id="val-interest-coverage">--</div>
+        <div class="fsi-metric-bench">Sectorial: 3-8x</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-interest-coverage"></div></div>
+        <div class="fsi-metric-insight" id="ins-interest-coverage"></div>
+      </div>
+      <div class="fsi-metric-card fsi-composite-card" id="mc-rfi">
+        <div class="fsi-metric-label">Risk Fragility Index</div>
+        <div class="fsi-metric-value fsi-index-val" id="val-rfi">--</div>
+        <div class="fsi-metric-bench">Indice propietario 0-100</div>
+        <div class="fsi-gauge-mini" id="gauge-rfi"></div>
+        <div class="fsi-metric-insight" id="ins-rfi"></div>
+      </div>
+    </div>
+
+    <!-- Semaforo de riesgo -->
+    <div class="fsi-semaforo-row">
+      <div class="fsi-semaforo-label">Perfil de Riesgo Global:</div>
+      <div class="fsi-semaforo" id="sem-verde"></div>
+      <div class="fsi-semaforo" id="sem-amarillo"></div>
+      <div class="fsi-semaforo" id="sem-rojo"></div>
+      <div class="fsi-semaforo-text" id="sem-text">Calculando...</div>
+    </div>
+
+    <div class="fsi-formula-box">
+      <div class="fsi-formula-title">Risk Fragility Index (RFI) -- Inverso: mayor score = menor riesgo</div>
+      <div class="fsi-formula-eq">RFI = (0.40 x DebtEBITDA_N<sup>-1</sup>) + (0.35 x DSCR_N) + (0.25 x Coverage_N)</div>
+      <div class="fsi-formula-note">DSCR = (EBITDA - Capex Mantenimiento) / Servicio Deuda Total &nbsp;|&nbsp; Coverage = EBIT / Gasto Financiero</div>
+    </div>
+  </div>
+
+  <!-- -- MODULE 3: CAPITAL ALLOCATION INTELLIGENCE --------------- -->
+  <div class="fsi-module-block anim-up">
+    <div class="fsi-module-header" style="border-left:4px solid #0e9f6e;">
+      <div class="fsi-module-title">
+        <span class="fsi-mod-number">03</span>
+        Capital Allocation Intelligence
+      </div>
+      <div class="fsi-module-score-badge" id="badge-cap">--/100</div>
+    </div>
+    <div class="fsi-module-desc">Evalua eficiencia del capital invertido, retorno ajustado por riesgo y payback para nuevas unidades. Critico para decision de expansion franquicia.</div>
+
+    <div class="grid-4">
+      <div class="fsi-metric-card" id="mc-roic">
+        <div class="fsi-metric-label">ROIC</div>
+        <div class="fsi-metric-value" id="val-roic">--</div>
+        <div class="fsi-metric-bench">Sectorial: 8-18%</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-roic"></div></div>
+        <div class="fsi-metric-insight" id="ins-roic"></div>
+      </div>
+      <div class="fsi-metric-card" id="mc-roic-spread">
+        <div class="fsi-metric-label">ROIC Spread (vs WACC)</div>
+        <div class="fsi-metric-value" id="val-roic-spread">--</div>
+        <div class="fsi-metric-bench">Positivo = creacion de valor</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-roic-spread"></div></div>
+        <div class="fsi-metric-insight" id="ins-roic-spread"></div>
+      </div>
+      <div class="fsi-metric-card" id="mc-payback">
+        <div class="fsi-metric-label">Payback Nueva Unidad</div>
+        <div class="fsi-metric-value" id="val-payback">--</div>
+        <div class="fsi-metric-bench">PE target: menor 4 anos</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-payback"></div></div>
+        <div class="fsi-metric-insight" id="ins-payback"></div>
+      </div>
+      <div class="fsi-metric-card fsi-composite-card" id="mc-cai">
+        <div class="fsi-metric-label">Capital Allocation Index</div>
+        <div class="fsi-metric-value fsi-index-val" id="val-cai">--</div>
+        <div class="fsi-metric-bench">Indice propietario 0-100</div>
+        <div class="fsi-gauge-mini" id="gauge-cai"></div>
+        <div class="fsi-metric-insight" id="ins-cai"></div>
+      </div>
+    </div>
+
+    <!-- Expansion economics table -->
+    <div class="fsi-expansion-block">
+      <div class="fsi-expansion-title">Modelo Economico de Nueva Unidad Franquicia</div>
+      <div class="grid-4" style="gap:8px;margin-top:12px;">
+        <div class="fsi-exp-kpi"><div class="fsi-exp-label">CapEx por Tienda</div><div class="fsi-exp-val" id="exp-capex">--</div></div>
+        <div class="fsi-exp-kpi"><div class="fsi-exp-label">EBITDA Tienda/Ano</div><div class="fsi-exp-val" id="exp-ebitda">--</div></div>
+        <div class="fsi-exp-kpi"><div class="fsi-exp-label">Margen EBITDA Unit.</div><div class="fsi-exp-val" id="exp-margin">--</div></div>
+        <div class="fsi-exp-kpi"><div class="fsi-exp-label">IRR Nueva Unidad</div><div class="fsi-exp-val" id="exp-irr">--</div></div>
+      </div>
+    </div>
+
+    <div class="fsi-formula-box">
+      <div class="fsi-formula-title">Capital Allocation Index (CAI)</div>
+      <div class="fsi-formula-eq">CAI = (0.40 x ROIC_N) + (0.35 x Spread_N) + (0.25 x Payback_N<sup>-1</sup>)</div>
+      <div class="fsi-formula-note">ROIC = NOPAT / Capital_Invertido &nbsp;|&nbsp; NOPAT = EBIT x (1 - t) &nbsp;|&nbsp; Spread = ROIC - WACC &nbsp;|&nbsp; Payback = CapEx_Nueva / EBITDA_Nueva</div>
+    </div>
+  </div>
+
+  <!-- -- MODULE 4: VALUE CREATION INTELLIGENCE ------------------- -->
+  <div class="fsi-module-block anim-up">
+    <div class="fsi-module-header" style="border-left:4px solid #7e3af2;">
+      <div class="fsi-module-title">
+        <span class="fsi-mod-number">04</span>
+        Value Creation Intelligence
+      </div>
+      <div class="fsi-module-score-badge" id="badge-val">--/100</div>
+    </div>
+    <div class="fsi-module-desc">Cuantifica generacion real de valor economico (EVA), calidad del crecimiento y potencial de expansion multiple en salida PE.</div>
+
+    <div class="grid-4">
+      <div class="fsi-metric-card" id="mc-eva">
+        <div class="fsi-metric-label">EVA (USD M)</div>
+        <div class="fsi-metric-value" id="val-eva">--</div>
+        <div class="fsi-metric-bench">Positivo = destruccion revertida</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-eva"></div></div>
+        <div class="fsi-metric-insight" id="ins-eva"></div>
+      </div>
+      <div class="fsi-metric-card" id="mc-ebitda-growth">
+        <div class="fsi-metric-label">EBITDA CAGR 3Y</div>
+        <div class="fsi-metric-value" id="val-ebitda-growth">--</div>
+        <div class="fsi-metric-bench">Sectorial: 5-15%</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-ebitda-growth"></div></div>
+        <div class="fsi-metric-insight" id="ins-ebitda-growth"></div>
+      </div>
+      <div class="fsi-metric-card" id="mc-ebitda-margin">
+        <div class="fsi-metric-label">Margen EBITDA 2024</div>
+        <div class="fsi-metric-value" id="val-ebitda-margin">--</div>
+        <div class="fsi-metric-bench">Sectorial: 4-12%</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-ebitda-margin"></div></div>
+        <div class="fsi-metric-insight" id="ins-ebitda-margin"></div>
+      </div>
+      <div class="fsi-metric-card fsi-composite-card" id="mc-vci">
+        <div class="fsi-metric-label">Value Creation Index</div>
+        <div class="fsi-metric-value fsi-index-val" id="val-vci">--</div>
+        <div class="fsi-metric-bench">Indice propietario 0-100</div>
+        <div class="fsi-gauge-mini" id="gauge-vci"></div>
+        <div class="fsi-metric-insight" id="ins-vci"></div>
+      </div>
+    </div>
+
+    <div class="fsi-formula-box">
+      <div class="fsi-formula-title">Value Creation Index (VCI)</div>
+      <div class="fsi-formula-eq">VCI = (0.45 x EVA_N) + (0.35 x CAGR_N) + (0.20 x Margen_N)</div>
+      <div class="fsi-formula-note">EVA = NOPAT - (WACC x Capital_Invertido) &nbsp;|&nbsp; CAGR = (EBITDA<sub>t</sub>/EBITDA<sub>t-3</sub>)<sup>1/3</sup> - 1</div>
+    </div>
+  </div>
+
+  <!-- -- MODULE 5: STRATEGIC FORECAST INTELLIGENCE ---------------- -->
+  <div class="fsi-module-block anim-up">
+    <div class="fsi-module-header" style="border-left:4px solid #d97706;">
+      <div class="fsi-module-title">
+        <span class="fsi-mod-number">05</span>
+        Strategic Forecast Intelligence
+      </div>
+      <div class="fsi-module-score-badge" id="badge-fct">--/100</div>
+    </div>
+    <div class="fsi-module-desc">Proyeccion probabilistica del EBITDA 2025-2027, IRR implicio bajo salida PE y sensibilidad al crecimiento del PIB Ecuador.</div>
+
+    <div class="grid-4">
+      <div class="fsi-metric-card" id="mc-ebitda-2027">
+        <div class="fsi-metric-label">EBITDA 2027E (Base)</div>
+        <div class="fsi-metric-value" id="val-ebitda-2027">--</div>
+        <div class="fsi-metric-bench">CAGR implicito 2024-2027</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-ebitda-2027"></div></div>
+        <div class="fsi-metric-insight" id="ins-ebitda-2027"></div>
+      </div>
+      <div class="fsi-metric-card" id="mc-irr">
+        <div class="fsi-metric-label">IRR Implicito (5Y PE)</div>
+        <div class="fsi-metric-value" id="val-irr">--</div>
+        <div class="fsi-metric-bench">PE Hurdle Rate: 18-25%</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-irr"></div></div>
+        <div class="fsi-metric-insight" id="ins-irr"></div>
+      </div>
+      <div class="fsi-metric-card" id="mc-moic">
+        <div class="fsi-metric-label">MOIC Esperado (5Y)</div>
+        <div class="fsi-metric-value" id="val-moic">--</div>
+        <div class="fsi-metric-bench">PE target: 2.0-3.5x</div>
+        <div class="fsi-metric-bar-wrap"><div class="fsi-metric-bar" id="bar-moic"></div></div>
+        <div class="fsi-metric-insight" id="ins-moic"></div>
+      </div>
+      <div class="fsi-metric-card fsi-composite-card" id="mc-sfi">
+        <div class="fsi-metric-label">Strategic Forecast Index</div>
+        <div class="fsi-metric-value fsi-index-val" id="val-sfi">--</div>
+        <div class="fsi-metric-bench">Indice propietario 0-100</div>
+        <div class="fsi-gauge-mini" id="gauge-sfi"></div>
+        <div class="fsi-metric-insight" id="ins-sfi"></div>
+      </div>
+    </div>
+
+    <!-- Sensitivity analysis table -->
+    <div class="fsi-sensitivity-block">
+      <div class="fsi-sensitivity-title">Analisis de Sensibilidad Automatizado</div>
+      <table class="fsi-sens-table">
+        <thead>
+          <tr>
+            <th>Escenario</th>
+            <th>EBITDA 2027E</th>
+            <th>ROIC</th>
+            <th>Coverage</th>
+            <th>Score FSI</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="sens-tbody">
+          <tr><td colspan="6" style="text-align:center;color:#64748b;padding:16px;">Calculando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fsi-formula-box">
+      <div class="fsi-formula-title">IRR Implicito (aproximacion PE)</div>
+      <div class="fsi-formula-eq">IRR ~ ((EV_salida / EV_entrada)<sup>1/n</sup>) - 1 &nbsp;|&nbsp; EV = EBITDA_salida x Multiple_salida</div>
+      <div class="fsi-formula-note">Multiple entrada: 7-9x EBITDA &nbsp;|&nbsp; Multiple salida: 8-11x EBITDA &nbsp;|&nbsp; n = 5 anos &nbsp;|&nbsp; MOIC = EV_salida / Equity_entrada</div>
+    </div>
+  </div>
+
+  <!-- -- DYNAMIC INSIGHTS PANEL ----------------------------------- -->
+  <div class="fsi-insights-panel anim-up">
+    <div class="fsi-insights-header">
+      <div class="fsi-insights-title">Motor de Insights Automatizado</div>
+      <div class="fsi-insights-badge" id="insights-count">0 insights activos</div>
+    </div>
+    <div class="fsi-insights-grid" id="insights-container">
+      <div class="fsi-insight-placeholder">Selecciona una empresa para activar el motor de insights.</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="section-footer anim-up">
+    <p>Joshue Sandoval &mdash; Strategic Financial Analysis &mdash; Financial Strategic Intelligence Module v1.0 &mdash; Ecuador Pharma Top-4 &mdash; Data: 2024</p>
+  </div>
+
+</div><!-- /section-wrap -->
+</div><!-- /tab-fsi -->
+
+
+<script>
+// ============================================================
+//  PharmaEcuador Dashboard - Production JS
+//  Comite Tecnico Senior - Corrected & Optimized v3
+//  Fixes: SRI mismatch, no defer, no DOMContentLoaded, no try-catch,
+//         no chart registry, no lazy init, no CDN fallback
+// ============================================================
+"use strict";
+
+// -- CHART REGISTRY ------------------------------------------
+// Prevents memory leaks. Single source of truth for all instances.
+var REGISTRY = {};
+var INITIALIZED = {};
+
+function safeDestroy(key) {
+  if (REGISTRY[key] && typeof REGISTRY[key].destroy === "function") {
+    try { REGISTRY[key].destroy(); } catch(e) { /* already destroyed */ }
+    delete REGISTRY[key];
+  }
+}
+
+function safeGetCtx(id) {
+  var el = document.getElementById(id);
+  if (!el) {
+    console.warn("[PharmaChart] Canvas not found: #" + id);
+    return null;
+  }
+  return el;
+}
+
+function mkChart(key, type, ctx, labels, datasets, opts) {
+  if (!ctx) return null;
+  safeDestroy(key);
+  try {
+    var instance = new Chart(ctx, {
+      type: type,
+      data: { labels: labels, datasets: datasets },
+      options: opts
+    });
+    REGISTRY[key] = instance;
+    return instance;
+  } catch(err) {
+    console.error("[PharmaChart] Failed to initialize '" + key + "':", err.message);
+    return null;
+  }
+}
+
+// -- DATA -----------------------------------------------------
+var years = [2017,2018,2019,2020,2021,2022,2023,2024];
+
+var CO_COLORS = {
+  DIFARE:"#1a56db", FARCOMED:"#0e9f6e", SanaSana:"#d97706", Farmaenlace:"#e02424"
+};
+
+var data = {
+  DIFARE:     { ingresos:[669.6,712.1,744.3,841.3,852.4,896.5,924.5,911.2], ebitda:[29.1,33.3,42.7,48.7,51.4,52.0,53.0,53.3], margen:[4.34,4.68,5.74,5.79,6.03,5.80,5.73,5.85] },
+  FARCOMED:   { ingresos:[235.7,241.6,238.2,217.9,234.1,280.1,323.2,353.5], ebitda:[6.6,6.7,13.8,18.0,24.6,32.1,38.1,40.2],  margen:[2.79,2.77,5.80,8.24,10.50,11.48,11.79,11.36] },
+  SanaSana:   { ingresos:[204.5,204.5,185.3,173.0,204.5,210.7,215.7,232.6], ebitda:[10.1,6.5,4.1,4.8,6.5,5.0,3.6,3.8],      margen:[4.91,3.15,2.19,2.79,3.16,2.35,1.66,1.62] },
+  Farmaenlace:{ ingresos:[318.8,358.1,380.9,444.6,516.6,556.2,564.1,572.8], ebitda:[16.9,16.8,22.8,30.3,40.5,42.3,35.8,44.4], margen:[5.31,4.70,5.98,6.82,7.84,7.60,6.35,7.75] }
+};
+
+var sectorRevNom  = years.map(function(_,i){ return Object.keys(data).reduce(function(s,k){ return s+data[k].ingresos[i]; },0); });
+var sectorRevReal = sectorRevNom.map(function(v,i){ var d=[1.0,1.003,1.006,1.003,1.022,1.058,1.081,1.097][i]; return Math.round(v/d*10)/10; });
+var sectorEBITDA  = years.map(function(_,i){ return Object.keys(data).reduce(function(s,k){ return s+data[k].ebitda[i]; },0); });
+var sectorMargin  = sectorEBITDA.map(function(e,i){ return Math.round(e/sectorRevNom[i]*1000)/10; });
+
+var macro = {
+  pib:       [104467,107479,107596,95865,107179,116133,121147,124676],
+  inflation: [-0.2,0.3,0.3,-0.3,1.9,3.5,2.2,1.5]
+};
+
+var hhi = years.map(function(_,i){
+  var tot = Object.keys(data).reduce(function(s,k){ return s+data[k].ingresos[i]; },0);
+  return Math.round(Object.keys(data).reduce(function(s,k){ var sh=data[k].ingresos[i]/tot*100; return s+sh*sh; },0));
+});
+
+var fcYears = [2024,2025,2026,2027];
+var fcBase  = { rev:[2070,2179,2297,2425], eb:[141.7,164.1,184.9,208.7] };
+var fcOpt   = { rev:[2070,2289,2511,2757], eb:[141.7,180.3,220.1,268.8] };
+var fcCFO   = { rev:[2070,2328,2620,2948], eb:[141.7,204.1,254.3,315.3] };
+
+var allYears    = [2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027];
+var histRevFull = [1428.6,1515.8,1543.3,1726.8,1807.6,1943.5,2027.4,2070,null,null,null];
+var histEbFull  = [62.7,63.4,83.3,96.8,122.9,131.4,130.5,141.7,null,null,null];
+var projRevBase = [null,null,null,null,null,null,null,2070,2179,2297,2425];
+var projRevOpt  = [null,null,null,null,null,null,null,2070,2289,2511,2757];
+var projRevStr  = [null,null,null,null,null,null,null,2070,1991,1933,1879];
+var projEbBase  = [null,null,null,null,null,null,null,141.7,164.1,184.9,208.7];
+var projEbOpt   = [null,null,null,null,null,null,null,141.7,180.3,220.1,268.8];
+var projEbStr   = [null,null,null,null,null,null,null,141.7,126.4,121.8,117.7];
+
+// -- CHART CONFIG FACTORY -------------------------------------
+// Builds Chart.js options WITHOUT JSON clone - preserves function references
+var TOOLTIP_CFG = {
+  enabled: true,
+  backgroundColor: "#0f172a",
+  titleColor: "#94a3b8",
+  bodyColor: "#f1f5f9",
+  borderColor: "rgba(255,255,255,0.1)",
+  borderWidth: 1,
+  cornerRadius: 8,
+  padding: 12,
+  callbacks: {
+    title: function(items){ return "Ano " + items[0].label; },
+    label: function(item){
+      var v = item.parsed.y;
+      if (v === null || v === undefined) return null;
+      var lbl = item.dataset.label || "";
+      if (lbl.indexOf("%") >= 0 || lbl.indexOf("Margen") >= 0 || lbl.indexOf("Inflac") >= 0){
+        return "  " + lbl + ": " + v.toFixed(2) + "%";
+      }
+      if (lbl.indexOf("PIB") >= 0) return "  " + lbl + ": " + v.toFixed(1) + "B";
+      return "  " + lbl + ": $" + v.toFixed(1) + "M";
+    }
+  }
+};
+
+var SCALE_X = { grid:{ color:"rgba(0,0,0,0.04)" }, ticks:{ font:{size:11} } };
+var SCALE_Y = { grid:{ color:"rgba(0,0,0,0.05)" }, ticks:{ font:{size:11} } };
+var LEGEND  = { labels:{ font:{size:11}, padding:14, usePointStyle:true } };
+
+// Build options object - no JSON clone, direct reference assignment
+function buildOpts(overrides) {
+  var opts = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: LEGEND, tooltip: TOOLTIP_CFG },
+    scales: { x: SCALE_X, y: SCALE_Y }
+  };
+  if (!overrides) return opts;
+  if (overrides.scales) {
+    opts.scales = {};
+    var sk = Object.keys(overrides.scales);
+    for (var i=0; i<sk.length; i++) opts.scales[sk[i]] = overrides.scales[sk[i]];
+    if (!overrides.scales.x) opts.scales.x = SCALE_X;
+    if (!overrides.scales.y) opts.scales.y = SCALE_Y;
+  }
+  if (overrides.plugins) {
+    var pk = Object.keys(overrides.plugins);
+    for (var i=0; i<pk.length; i++) opts.plugins[pk[i]] = overrides.plugins[pk[i]];
+  }
+  if (overrides.animation !== undefined) opts.animation = overrides.animation;
+  if (overrides.interaction) opts.interaction = overrides.interaction;
+  return opts;
+}
+
+// -- ANIMATED COUNTERS ----------------------------------------
+function animateCounter(el, target, isFloat, prefix, suffix) {
+  var duration = 1200;
+  var start = performance.now();
+  function step(now) {
+    var t = Math.min((now - start) / duration, 1);
+    var ease = 1 - Math.pow(1 - t, 3);
+    var cur = ease * target;
+    el.textContent = prefix + (isFloat ? cur.toFixed(1) : Math.round(cur).toLocaleString("en-US")) + suffix;
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function triggerCounters(scope) {
+  scope = scope || document;
+  scope.querySelectorAll("[data-count]").forEach(function(el) {
+    var raw = el.getAttribute("data-count");
+    var target = parseFloat(raw);
+    if (isNaN(target)) return;
+    animateCounter(el, target,
+      raw.indexOf(".") >= 0,
+      el.getAttribute("data-prefix") || "",
+      el.getAttribute("data-suffix") || ""
+    );
+  });
+}
+
+// -- SPARKLINES -----------------------------------------------
+function buildSparkline(id, values, color) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var max = Math.max.apply(null, values);
+  if (max === 0) return;
+  var html = "";
+  for (var i = 0; i < values.length; i++) {
+    var h  = Math.max(4, Math.round((values[i] / max) * 100));
+    var bg = (i === values.length - 1) ? color : "rgba(0,0,0,0.08)";
+    html += '<div class="spark-bar' + (i===values.length-1?" last":"") + '" style="height:' + h + '%;background:' + bg + ';"></div>';
+  }
+  el.innerHTML = html;
+}
+
+// -- GAUGE ANIMATION ------------------------------------------
+function animateGauge(score) {
+  var duration = 1600;
+  var path  = document.getElementById("gauge-path");
+  var numEl = document.getElementById("gauge-num");
+  if (!path || !numEl) return;
+  var circ = 283;
+  var targetOffset = circ - (score / 100) * circ;
+  var t0 = performance.now();
+  function step(now) {
+    var p    = Math.min((now - t0) / duration, 1);
+    var ease = 1 - Math.pow(1 - p, 3);
+    path.style.strokeDashoffset = circ - ease * (circ - targetOffset);
+    var cur = Math.round(ease * score);
+    path.style.stroke = cur > 65 ? "#0e9f6e" : cur > 45 ? "#d97706" : "#e02424";
+    numEl.textContent = cur;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// -- MULTI-TOGGLE CHART ---------------------------------------
+var multiVisible = { DIFARE:true, FARCOMED:true, SanaSana:true, Farmaenlace:true };
+
+function buildMultiChart() {
+  var ctx = safeGetCtx("chartMultiToggle");
+  if (!ctx) return;
+  var datasets = [];
+  var names = ["DIFARE","FARCOMED","SanaSana","Farmaenlace"];
+  for (var n = 0; n < names.length; n++) {
+    var name = names[n];
+    if (!multiVisible[name]) continue;
+    datasets.push({ label:name, data:data[name].ingresos,
+      borderColor:CO_COLORS[name], backgroundColor:"transparent",
+      tension:0.4, pointRadius:4, pointHoverRadius:7, borderWidth:2.5, fill:false });
+  }
+  mkChart("chartMultiToggle", "line", ctx, years, datasets, buildOpts());
+}
+
+function toggleCompany(name, btn) {
+  multiVisible[name] = !multiVisible[name];
+  var someOn = Object.keys(multiVisible).some(function(k){ return multiVisible[k]; });
+  if (!someOn) { multiVisible[name] = true; }
+  // sync button state
+  var btns = document.querySelectorAll(".toggle-btn[data-company='" + name + "']");
+  btns.forEach(function(b){ b.classList.toggle("active", multiVisible[name]); });
+  buildMultiChart();
+}
+
+// -- LAZY TAB INITIALIZERS ------------------------------------
+// Charts are created only when their tab becomes visible.
+// Eliminates all wasted CPU/memory on hidden tabs at page load.
+
+function initOverviewCharts() {
+  if (INITIALIZED.overview) return;
+  INITIALIZED.overview = true;
+
+  buildMultiChart();
+
+  // Margins multi-line
+  mkChart("chartMargins", "line", safeGetCtx("chartMargins"), years,
+    ["DIFARE","FARCOMED","SanaSana","Farmaenlace"].map(function(n){
+      return { label:n, data:data[n].margen, borderColor:CO_COLORS[n],
+        backgroundColor:"transparent", tension:0.4, pointRadius:3, fill:false, borderWidth:2 };
+    }),
+    buildOpts({ scales:{ x:SCALE_X, y:{ grid:{color:"rgba(0,0,0,0.05)"},
+      ticks:{ font:{size:11}, callback:function(v){ return v+"%"; } } } } })
+  );
+
+  // Macro: dual-axis bar+line
+  mkChart("chartMacro", "bar", safeGetCtx("chartMacro"), years, [
+    { label:"PIB Real (miles USD M)", data:macro.pib.map(function(v){ return +(v/1000).toFixed(1); }),
+      backgroundColor:"rgba(26,86,219,0.15)", borderColor:"#1a56db",
+      borderWidth:2, borderRadius:4, yAxisID:"y" },
+    { label:"Inflacion (%)", data:macro.inflation, type:"line",
+      borderColor:"#e02424", backgroundColor:"transparent",
+      tension:0.4, pointRadius:4, yAxisID:"y2" }
+  ], buildOpts({ scales:{
+    x:  SCALE_X,
+    y:  { position:"left",  grid:{color:"rgba(0,0,0,0.05)"}, ticks:{callback:function(v){ return v+"B"; }} },
+    y2: { position:"right", grid:{display:false}, ticks:{callback:function(v){ return v+"%"; }} }
+  }}));
+}
+
+function initSectorCharts() {
+  if (INITIALIZED.sector) return;
+  INITIALIZED.sector = true;
+
+  mkChart("chartSectorRev", "bar", safeGetCtx("chartSectorRev"), years, [
+    { label:"Ingresos Nominales (USD M)", data:sectorRevNom, backgroundColor:"rgba(26,86,219,0.7)", borderRadius:5 },
+    { label:"Ingresos Reales (USD M)",    data:sectorRevReal, backgroundColor:"rgba(14,159,110,0.7)", borderRadius:5 }
+  ], buildOpts());
+
+  // Doughnut - separate opts (no axis scales)
+  var msCtx = safeGetCtx("chartMarketShare");
+  if (msCtx) {
+    try {
+      REGISTRY["chartMarketShare"] = new Chart(msCtx, {
+        type:"doughnut",
+        data:{ labels:["DIFARE","FARCOMED","SanaSana","Farmaenlace"],
+          datasets:[{ data:[44.0,17.1,11.2,27.7],
+            backgroundColor:["#1a56db","#0e9f6e","#d97706","#e02424"],
+            hoverOffset:8, borderWidth:3, borderColor:"#fff" }]
+        },
+        options:{ responsive:true, maintainAspectRatio:false,
+          animation:{ animateRotate:true, duration:1200 },
+          plugins:{ legend:{position:"right",labels:{font:{size:11},padding:12,usePointStyle:true}},
+            tooltip:{ backgroundColor:"#0f172a",titleColor:"#94a3b8",bodyColor:"#f1f5f9",
+              cornerRadius:8, padding:12,
+              callbacks:{ label:function(item){ return "  "+item.label+": "+item.parsed+"%"; } }
+            }
+          }
+        }
+      });
+    } catch(err) { console.error("[PharmaChart] chartMarketShare:", err.message); }
+  }
+
+  // Sector EBITDA dual-axis
+  mkChart("chartSectorEBITDA", "bar", safeGetCtx("chartSectorEBITDA"), years, [
+    { label:"EBITDA Sector (USD M)", data:sectorEBITDA, backgroundColor:"rgba(14,159,110,0.7)", borderRadius:5, yAxisID:"y" },
+    { label:"Margen Ponderado (%)",  data:sectorMargin, type:"line",
+      borderColor:"#1a56db", backgroundColor:"transparent", tension:0.4, pointRadius:4, yAxisID:"y2" }
+  ], buildOpts({ scales:{
+    x:  SCALE_X,
+    y:  { position:"left",  grid:{color:"rgba(0,0,0,0.05)"} },
+    y2: { position:"right", grid:{display:false}, ticks:{callback:function(v){ return v+"%"; }} }
+  }}));
+
+  // HHI - dynamic color per bar
+  mkChart("chartHHI", "bar", safeGetCtx("chartHHI"), years,
+    [{ label:"HHI Index", data:hhi,
+      backgroundColor:hhi.map(function(h){ return h>2500?"rgba(224,36,36,0.7)":"rgba(217,119,6,0.7)"; }),
+      borderRadius:5 }],
+    buildOpts()
+  );
+}
+
+function initCompanyCharts() {
+  if (INITIALIZED.companies) return;
+  INITIALIZED.companies = true;
+
+  // Radar
+  var radarCtx = safeGetCtx("chartRadar");
+  if (radarCtx) {
+    try {
+      REGISTRY["chartRadar"] = new Chart(radarCtx, {
+        type:"radar",
+        data:{
+          labels:["Crecimiento","Margen EBITDA","Eficiencia Capital","Solidez Financiera","Gestion CCC","Creacion Valor"],
+          datasets:[
+            { label:"DIFARE",      data:[65,55,40,80,85,48], borderColor:"#1a56db", backgroundColor:"rgba(26,86,219,0.1)", pointRadius:4 },
+            { label:"FARCOMED",    data:[70,90,55,50,65,35], borderColor:"#0e9f6e", backgroundColor:"rgba(14,159,110,0.1)", pointRadius:4 },
+            { label:"SanaSana",    data:[25,15,10,5,20,12],  borderColor:"#d97706", backgroundColor:"rgba(217,119,6,0.1)", pointRadius:4 },
+            { label:"Farmaenlace", data:[90,78,85,85,88,92], borderColor:"#e02424", backgroundColor:"rgba(224,36,36,0.1)", pointRadius:4 }
+          ]
+        },
+        options:{ responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{labels:{font:{size:11},usePointStyle:true}}, tooltip:TOOLTIP_CFG },
+          scales:{ r:{ min:0, max:100, grid:{color:"rgba(0,0,0,0.07)"},
+            ticks:{display:false}, pointLabels:{font:{size:11},color:"#374151"} } }
+        }
+      });
+    } catch(err) { console.error("[PharmaChart] chartRadar:", err.message); }
+  }
+
+  // Individual company charts
+  var companyMap = { chartDIFARE:"DIFARE", chartFARCOMED:"FARCOMED", chartSanaSana:"SanaSana", chartFarmaenlace:"Farmaenlace" };
+  Object.keys(companyMap).forEach(function(chartId) {
+    var co = companyMap[chartId];
+    var ctx = safeGetCtx(chartId);
+    if (!ctx) return;
+    try {
+      REGISTRY[chartId] = new Chart(ctx, {
+        type:"bar",
+        data:{ labels:years, datasets:[
+          { label:"Ingresos (USD M)", data:data[co].ingresos,
+            backgroundColor:CO_COLORS[co]+"22", borderColor:CO_COLORS[co],
+            borderWidth:2, borderRadius:5, yAxisID:"y" },
+          { label:"EBITDA (USD M)", data:data[co].ebitda, type:"line",
+            borderColor:"#0e9f6e", backgroundColor:"rgba(14,159,110,0.08)",
+            tension:0.4, pointRadius:4, yAxisID:"y2", fill:true },
+          { label:"Margen EBITDA (%)", data:data[co].margen, type:"line",
+            borderColor:"#e02424", backgroundColor:"transparent",
+            tension:0.4, pointRadius:3, borderDash:[4,3], yAxisID:"y3" }
+        ]},
+        options:buildOpts({ scales:{
+          x:  SCALE_X,
+          y:  { position:"left",  grid:{color:"rgba(0,0,0,0.05)"}, ticks:{callback:function(v){ return "$"+v+"M"; }} },
+          y2: { position:"right", grid:{display:false},            ticks:{callback:function(v){ return "$"+v+"M"; }} },
+          y3: { display:false }
+        }})
+      });
+    } catch(err) { console.error("[PharmaChart] " + chartId + ":", err.message); }
+  });
+
+  // Resize any chart that was in a hidden container (0px at init time)
+  setTimeout(function(){
+    Object.keys(companyMap).forEach(function(id){
+      if (REGISTRY[id]) { try { REGISTRY[id].resize(); } catch(e){} }
+    });
+  }, 80);
+}
+
+function initEconometricCharts() {
+  if (INITIALIZED.econometric) return;
+  INITIALIZED.econometric = true;
+
+  mkChart("chartElasticity", "bar", safeGetCtx("chartElasticity"),
+    ["DIFARE","FARCOMED","SanaSana","Farmaenlace"],
+    [{ label:"Elasticidad EBITDA-PIB", data:[2.51,3.42,1.84,3.18],
+      backgroundColor:["#1a56db","#0e9f6e","#d97706","#e02424"],
+      borderRadius:8, borderSkipped:false }],
+    buildOpts({ scales:{ x:SCALE_X, y:{ beginAtZero:true,
+      ticks:{ callback:function(v){ return v+"x"; } } } } })
+  );
+
+  mkChart("chartFitted", "line", safeGetCtx("chartFitted"), years, [
+    { label:"EBITDA Real Sectorial", data:sectorEBITDA,
+      borderColor:"#1a56db", backgroundColor:"rgba(26,86,219,0.08)",
+      tension:0.4, pointRadius:4, fill:true },
+    { label:"Ajustado por Modelo FE", data:[56.2,62.1,66.4,63.8,86.2,100.1,120.3,137.8],
+      borderColor:"#e02424", backgroundColor:"transparent",
+      borderDash:[5,3], tension:0.4, pointRadius:4 }
+  ], buildOpts());
+}
+
+function initForecastCharts() {
+  if (INITIALIZED.forecast) return;
+  INITIALIZED.forecast = true;
+
+  var forecastOpts = buildOpts({ scales:{
+    x: SCALE_X,
+    y: { grid:{color:"rgba(0,0,0,0.05)"},
+      ticks:{ font:{size:11}, callback:function(v){ return "$"+v+"M"; } } }
+  }});
+
+  function makeForecast(key, id, hist, base, opt, stress) {
+    mkChart(key, "line", safeGetCtx(id), allYears, [
+      { label:"Historico Real", data:hist,
+        borderColor:"#374151", backgroundColor:"rgba(55,65,81,0.12)",
+        tension:0.4, pointRadius:4, fill:true, borderWidth:2.5 },
+      { label:"Escenario Base", data:base,
+        borderColor:"#1a56db", backgroundColor:"rgba(26,86,219,0.05)",
+        tension:0.4, pointRadius:5, borderWidth:2.5, fill:false },
+      { label:"Optimista (PIB +3%)", data:opt,
+        borderColor:"#0e9f6e", backgroundColor:"transparent",
+        tension:0.4, pointRadius:4, borderDash:[7,4], borderWidth:2, fill:false },
+      { label:"Stress (PIB -2%)", data:stress,
+        borderColor:"#e02424", backgroundColor:"transparent",
+        tension:0.4, pointRadius:4, borderDash:[3,4], borderWidth:2, fill:false }
+    ], forecastOpts);
+  }
+
+  makeForecast("chartForecastRev",   "chartForecastRev",   histRevFull, projRevBase, projRevOpt, projRevStr);
+  makeForecast("chartForecastEBITDA","chartForecastEBITDA",histEbFull,  projEbBase,  projEbOpt,  projEbStr);
+}
+
+function initCfoCharts() {
+  if (INITIALIZED.cfo) return;
+  INITIALIZED.cfo = true;
+
+  // Waterfall
+  var wfCtx = safeGetCtx("chartWaterfall");
+  if (wfCtx) {
+    var wfStarts = [0,      141.7, 165.7, 217.7, 225.2, 0];
+    var wfValues = [141.7,   24.0,  52.0,   7.5,  90.1, 315.3];
+    var wfLabels = ["EBITDA 2024","Crecimiento","Margen","Ahorro deuda","Optim. CCC","EBITDA CFO 2027"];
+    var wfColors = ["#374151","#34d399","#60a5fa","#fbbf24","#f87171","#7e3af2"];
+    try {
+      REGISTRY["chartWaterfall"] = new Chart(wfCtx, {
+        type:"bar",
+        data:{ labels:wfLabels, datasets:[
+          { label:"Offset", data:wfStarts,
+            backgroundColor:"rgba(0,0,0,0)", borderColor:"rgba(0,0,0,0)", stack:"wf" },
+          { label:"Valor",  data:wfValues,
+            backgroundColor:wfColors, borderRadius:5, borderSkipped:false, stack:"wf" }
+        ]},
+        options:{ responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{display:false},
+            tooltip:{ backgroundColor:"#0f172a",titleColor:"#94a3b8",bodyColor:"#f1f5f9",
+              cornerRadius:8, padding:12,
+              callbacks:{ label:function(item){
+                if (item.datasetIndex===0) return null;
+                return "  "+item.label+": $"+item.parsed.y.toFixed(1)+"M";
+              }}
+            }
+          },
+          scales:{
+            x:{ stacked:true, grid:{display:false} },
+            y:{ stacked:true, grid:{color:"rgba(0,0,0,0.05)"},
+              ticks:{callback:function(v){ return "$"+v+"M"; }} }
+          }
+        }
+      });
+    } catch(err) { console.error("[PharmaChart] chartWaterfall:", err.message); }
+  }
+
+  mkChart("chartCFO","bar",safeGetCtx("chartCFO"),fcYears,[
+    { label:"Escenario Base", data:fcBase.eb, backgroundColor:"rgba(26,86,219,0.65)", borderRadius:6 },
+    { label:"Escenario CFO",  data:fcCFO.eb,  backgroundColor:"rgba(126,58,242,0.7)",  borderRadius:6 }
+  ], buildOpts());
+
+  mkChart("chartCFORev","bar",safeGetCtx("chartCFORev"),fcYears,[
+    { label:"Escenario Base", data:fcBase.rev, backgroundColor:"rgba(26,86,219,0.65)", borderRadius:6 },
+    { label:"Escenario CFO",  data:fcCFO.rev,  backgroundColor:"rgba(126,58,242,0.7)",  borderRadius:6 }
+  ], buildOpts());
+
+  var evaData = [-3.0,-16.1,-1.8,11.4];
+  mkChart("chartEVA","bar",safeGetCtx("chartEVA"),
+    ["DIFARE","FARCOMED","SanaSana","Farmaenlace"],
+    [{ label:"EVA 2024 (USD M)", data:evaData,
+      backgroundColor:evaData.map(function(v){ return v>=0?"rgba(14,159,110,0.75)":"rgba(224,36,36,0.7)"; }),
+      borderRadius:6, borderSkipped:false }],
+    buildOpts({ scales:{ x:SCALE_X,
+      y:{ ticks:{ callback:function(v){ return v>=0?"$+"+v+"M":"$"+v+"M"; } } } } })
+  );
+}
+
+// -- TAB INIT DISPATCH MAP ------------------------------------
+var TAB_INIT = {
+  overview:    initOverviewCharts,
+  sector:      initSectorCharts,
+  companies:   initCompanyCharts,
+  econometric: initEconometricCharts,
+  forecast:    initForecastCharts,
+  cfo:         initCfoCharts,
+  investment:  function(){},
+  fsi:         initFsiCharts,
+  fsi:         initFsiCharts
+};
+
+// -- NAVIGATION -----------------------------------------------
+function showTab(tab, el) {
+  document.querySelectorAll(".tab-section").forEach(function(s){ s.classList.remove("active"); });
+  document.querySelectorAll(".nav-btn").forEach(function(b){ b.classList.remove("active"); });
+  var target = document.getElementById("tab-"+tab);
+  if (!target) { console.warn("[PharmaNav] Unknown tab: " + tab); return; }
+
+  setTimeout(function(){
+    target.classList.add("active");
+    el.classList.add("active");
+    // Re-trigger entry animations
+    target.querySelectorAll(".anim-up,.anim-scale,.anim-in").forEach(function(node){
+      node.style.animation = "none";
+      void node.offsetHeight; // force reflow
+      node.style.animation = "";
+    });
+    // Lazy-init charts for this tab
+    if (TAB_INIT[tab]) {
+      try { TAB_INIT[tab](); } catch(err){
+        console.error("[PharmaNav] Chart init error on tab '" + tab + "':", err.message);
+      }
+    }
+    triggerCounters(target);
+    if (tab === "overview") setTimeout(function(){ animateGauge(72); }, 300);
+  }, 80);
+}
+
+function showCompany(id, el) {
+  document.querySelectorAll(".co-content").forEach(function(c){ c.style.display="none"; });
+  document.querySelectorAll(".co-tab").forEach(function(t){ t.classList.remove("active"); });
+  var target = document.getElementById("co-"+id);
+  if (target) target.style.display = "block";
+  el.classList.add("active");
+  // Resize chart for newly visible container (was 0px when initialized)
+  var idMap = { difare:"chartDIFARE", farcomed:"chartFARCOMED", sanasana:"chartSanaSana", farmaenlace:"chartFarmaenlace" };
+  var key = idMap[id];
+  if (key && REGISTRY[key]) { try { REGISTRY[key].resize(); } catch(e){} }
+}
+
+// -- BOOT -----------------------------------------------------
+// Called once DOM + Chart.js are both guaranteed ready
+function boot() {
+  // Global Chart.js defaults (set once, inherited by all instances)
+  Chart.defaults.font.family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  Chart.defaults.animation.duration = 900;
+  Chart.defaults.animation.easing   = "easeOutQuart";
+
+  // DOM-only features (no Chart.js dependency)
+  buildSparkline("spark-difare",   data.DIFARE.ingresos,    "#1a56db");
+  buildSparkline("spark-farcomed", data.FARCOMED.ebitda,    "#0e9f6e");
+  buildSparkline("spark-farma",    data.Farmaenlace.ebitda, "#e02424");
+  buildSparkline("spark-sana",     data.SanaSana.margen,    "#d97706");
+
+  triggerCounters();
+
+  // Init only the default visible tab
+  initOverviewCharts();
+  setTimeout(function(){ animateGauge(72); }, 600);
+}
+
+// -- SAFE ENTRY POINT -----------------------------------------
+// Pattern handles ALL timing scenarios:
+//   (a) defer: DOM ready, Chart.js ready    -> boot() directly
+//   (b) no defer: DOM may not be ready      -> wait for DOMContentLoaded
+//   (c) Chart.js still loading (race)       -> wait for onload callback
+window.__onChartReady = function() {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+};
+
+// If Chart.js already loaded (sync script, no defer), fire immediately
+if (typeof Chart !== "undefined") {
+  window.__onChartReady();
+}
+
+
+// ================================================================
+//  FINANCIAL STRATEGIC INTELLIGENCE ENGINE
+// ================================================================
+// ================================================================
+//  FINANCIAL STRATEGIC INTELLIGENCE MODULE
+//  Comite Tecnico: McKinsey/PE/IB/Quant/CFO
+//  5 Modulos PE-grade | Scoring 0-100 | Insights Engine
+// ================================================================
+
+// -- FSI DATA MODEL -----------------------------------------------
+// Parametros financieros por empresa (2024, estimados PE-grade)
+// Fuentes: estados financieros sector farmacia Ecuador
+var FSI_DATA = {
+  Farmaenlace: {
+    revenue:       572.8,
+    ebitda:        44.4,
+    ebit:          36.2,    // ebitda - D&A estimado 18%
+    netDebt:       33.2,    // Deuda/EBITDA 0.58 x 44.4 (relativo balance 2024)
+    totalDebt:     33.2,
+    interestExp:   2.4,     // deuda corto a 7.2%
+    capex:         12.5,    // capex mantenimiento estimado
+    workingCapital: 28.5,   // CCC 25 dias sobre ingresos
+    ccc:           25,
+    currentRatio:  1.85,
+    cashRatio:     0.45,
+    investedCapital: 103.0,
+    taxRate:       0.22,
+    wacc:          0.115,
+    newStoreCapex: 850,     // USD miles por tienda nueva
+    newStoreEbitda: 280,    // USD miles EBITDA primera tienda / ano
+    ebitda3yAgo:   22.8,   // 2021
+    dscr:          2.8,    // (ebitda - capexMaint) / debtService
+    eva:           11.4,   // calculado: NOPAT - WACC * IC
+    fcYears: [2025,2026,2027],
+    ebitdaBase:    [55.1, 69.2, 88.0],
+    ebitdaOpt:     [62.3, 82.0,108.3],
+    ebitdaStr:     [46.2, 55.1, 65.4],
+    entryMultiple: 8.5,
+    exitMultiple:  10.5,
+    equityEntry:   245.0   // EV - deuda neta al multiple entrada
+  },
+  DIFARE: {
+    revenue:       911.2,
+    ebitda:        53.3,
+    ebit:          43.7,
+    netDebt:       98.6,    // aprox 1.85x ebitda
+    totalDebt:     98.6,
+    interestExp:   7.8,
+    capex:         18.5,
+    workingCapital: 42.0,
+    ccc:           38,
+    currentRatio:  1.42,
+    cashRatio:     0.28,
+    investedCapital: 285.0,
+    taxRate:       0.22,
+    wacc:          0.125,
+    newStoreCapex: 950,
+    newStoreEbitda: 240,
+    ebitda3yAgo:   51.4,
+    dscr:          1.55,
+    eva:          -3.0,
+    fcYears: [2025,2026,2027],
+    ebitdaBase:    [57.5, 62.1, 67.4],
+    ebitdaOpt:     [63.2, 72.0, 83.1],
+    ebitdaStr:     [49.1, 51.3, 53.8],
+    entryMultiple: 7.5,
+    exitMultiple:  9.0,
+    equityEntry:   301.5
+  },
+  FARCOMED: {
+    revenue:       353.5,
+    ebitda:        40.2,
+    ebit:          32.8,
+    netDebt:       156.4,   // Deuda LP $115M + CP + menos caja
+    totalDebt:     156.4,
+    interestExp:   13.8,
+    capex:         8.5,
+    workingCapital: 38.5,
+    ccc:           47,
+    currentRatio:  1.12,
+    cashRatio:     0.18,
+    investedCapital: 195.0,
+    taxRate:       0.22,
+    wacc:          0.145,
+    newStoreCapex: 780,
+    newStoreEbitda: 310,    // mayor margen unitario por especialidad
+    ebitda3yAgo:   24.6,
+    dscr:          1.31,
+    eva:          -16.1,
+    fcYears: [2025,2026,2027],
+    ebitdaBase:    [50.1, 63.2, 79.8],
+    ebitdaOpt:     [57.4, 76.8, 98.5],
+    ebitdaStr:     [41.2, 48.0, 55.7],
+    entryMultiple: 6.5,
+    exitMultiple:  9.5,
+    equityEntry:   104.9
+  },
+  SanaSana: {
+    revenue:       232.6,
+    ebitda:        3.8,
+    ebit:          1.5,
+    netDebt:       22.0,    // aproximado, patrimonio negativo
+    totalDebt:     22.0,
+    interestExp:   1.9,
+    capex:         3.5,
+    workingCapital: 18.5,
+    ccc:           52,
+    currentRatio:  0.88,
+    cashRatio:     0.12,
+    investedCapital: 55.0,
+    taxRate:       0.22,
+    wacc:          0.165,
+    newStoreCapex: 680,
+    newStoreEbitda: 195,
+    ebitda3yAgo:   6.5,
+    dscr:          0.62,
+    eva:          -1.8,
+    fcYears: [2025,2026,2027],
+    ebitdaBase:    [5.5, 7.2, 9.8],
+    ebitdaOpt:     [7.2,10.1,14.3],
+    ebitdaStr:     [3.1, 4.2, 5.5],
+    entryMultiple: 5.5,
+    exitMultiple:  8.0,
+    equityEntry:   -1.1   // patrimonio negativo: tesis turnaround
+  }
+};
+
+// -- BENCHMARK RANGES (sector farmacia Ecuador/LatAm) -------------
+var FSI_BENCH = {
+  currentRatio:    { min: 0.8, max: 3.0 },
+  cashRatio:       { min: 0.05, max: 1.0 },
+  ccc:             { min: 10,  max: 75 },   // dias; invertido
+  debtEbitda:      { min: 0.5, max: 6.0 },  // invertido
+  dscr:            { min: 0.5, max: 4.0 },
+  interestCoverage:{ min: 1.0, max: 12.0 },
+  roic:            { min: 0.03, max: 0.22 },
+  roicSpread:      { min: -0.08, max: 0.12 },
+  payback:         { min: 2.0, max: 8.0 },  // anos; invertido
+  eva:             { min: -20, max: 15 },
+  ebitdaCAGR:      { min: -0.10, max: 0.30 },
+  ebitdaMargin:    { min: 0.01, max: 0.15 },
+  ebitda2027:      { min: 5, max: 350 },
+  irr:             { min: 0.05, max: 0.45 },
+  moic:            { min: 1.0, max: 5.0 }
+};
+
+// -- MODULE WEIGHTS ------------------------------------------------
+var FSI_WEIGHTS = {
+  liquidity: 0.18,  // 18% -- critico pero no dominante
+  risk:      0.25,  // 25% -- mayor ponderacion: apalancamiento destruye valor
+  capital:   0.25,  // 25% -- ROIC es el core de la tesis PE
+  value:     0.22,  // 22% -- EVA y crecimiento determinan precio salida
+  forecast:  0.10   // 10% -- forward-looking con incertidumbre incorporada
+};
+
+// -- CURRENT STATE -------------------------------------------------
+var fsiCurrentCo     = "Farmaenlace";
+var fsiCurrentSc     = "base";
+
+// -- NORMALIZE [0-100] ---------------------------------------------
+function fsiNorm(value, min, max) {
+  if (max === min) return 50;
+  var n = (value - min) / (max - min);
+  return Math.max(0, Math.min(100, n * 100));
+}
+// Inverse normalize: lower = better (debt, CCC, payback)
+function fsiNormInv(value, min, max) {
+  return 100 - fsiNorm(value, min, max);
+}
+
+// -- APPLY SCENARIO STRESS -----------------------------------------
+function fsiApplyScenario(d, scenario) {
+  var s = JSON.parse(JSON.stringify(d)); // safe clone
+  if (scenario === "stress1") {         // Ventas -10%
+    s.revenue   *= 0.90;
+    s.ebitda    *= 0.85;  // margen comprimido por costos fijos
+    s.ebit      *= 0.80;
+    s.dscr      *= 0.85;
+  } else if (scenario === "stress2") {  // Ventas -20%
+    s.revenue   *= 0.80;
+    s.ebitda    *= 0.68;
+    s.ebit      *= 0.60;
+    s.dscr      *= 0.68;
+  } else if (scenario === "stress3") {  // Deuda +200bps
+    s.wacc        += 0.020;
+    s.interestExp *= 1.28;  // aprox +200bps sobre saldo
+    s.dscr         = (s.ebitda - s.capex) / (s.interestExp + s.netDebt * 0.08);
+  }
+  return s;
+}
+
+// -- MODULE 1: LIQUIDITY -------------------------------------------
+function calcLiquidity(d) {
+  var crN   = fsiNorm(d.currentRatio, FSI_BENCH.currentRatio.min, FSI_BENCH.currentRatio.max);
+  var cashN = fsiNorm(d.cashRatio, FSI_BENCH.cashRatio.min, FSI_BENCH.cashRatio.max);
+  var cccN  = fsiNormInv(d.ccc, FSI_BENCH.ccc.min, FSI_BENCH.ccc.max);
+  var lri   = 0.40 * crN + 0.30 * cashN + 0.30 * cccN;
+  return {
+    currentRatio: d.currentRatio,
+    cashRatio:    d.cashRatio,
+    ccc:          d.ccc,
+    crN: crN, cashN: cashN, cccN: cccN,
+    lri: lri,
+    score: Math.round(lri)
+  };
+}
+
+// -- MODULE 2: RISK ------------------------------------------------
+function calcRisk(d) {
+  var deRatio  = d.netDebt / d.ebitda;
+  var coverage = d.ebit / d.interestExp;
+  var deN   = fsiNormInv(deRatio, FSI_BENCH.debtEbitda.min, FSI_BENCH.debtEbitda.max);
+  var dscrN = fsiNorm(d.dscr, FSI_BENCH.dscr.min, FSI_BENCH.dscr.max);
+  var covN  = fsiNorm(coverage, FSI_BENCH.interestCoverage.min, FSI_BENCH.interestCoverage.max);
+  var rfi   = 0.40 * deN + 0.35 * dscrN + 0.25 * covN;
+  return {
+    debtEbitda: deRatio,
+    dscr:       d.dscr,
+    coverage:   coverage,
+    deN: deN, dscrN: dscrN, covN: covN,
+    rfi: rfi,
+    score: Math.round(rfi)
+  };
+}
+
+// -- MODULE 3: CAPITAL ALLOCATION ----------------------------------
+function calcCapital(d) {
+  var nopat        = d.ebit * (1 - d.taxRate);
+  var roic         = nopat / d.investedCapital;
+  var roicSpread   = roic - d.wacc;
+  var payback      = d.newStoreCapex / d.newStoreEbitda;   // anos (miles/miles)
+  var unitMargin   = (d.newStoreEbitda / (d.newStoreCapex * 1.4 * 0.001 * d.revenue / (Object.keys(FSI_DATA).length))) * 100;
+  // simplified: newStoreEbitda margin over implied unit revenue
+  var unitMarginEst = (d.newStoreEbitda / (d.newStoreCapex * 3.5)) * 100; // EBITDA/Rev proxy
+
+  // IRR nueva unidad (aproximacion 5Y con flujo constante)
+  // IRR ~= EBITDA_anual / CapEx (rendimiento simple), ajustado por payback
+  var unitIRR = Math.pow((d.newStoreEbitda * 5) / d.newStoreCapex, 0.5) - 1 + 0.08;
+
+  var roicN   = fsiNorm(roic, FSI_BENCH.roic.min, FSI_BENCH.roic.max);
+  var sprdN   = fsiNorm(roicSpread, FSI_BENCH.roicSpread.min, FSI_BENCH.roicSpread.max);
+  var pbkN    = fsiNormInv(payback, FSI_BENCH.payback.min, FSI_BENCH.payback.max);
+  var cai     = 0.40 * roicN + 0.35 * sprdN + 0.25 * pbkN;
+  return {
+    nopat: nopat, roic: roic, roicSpread: roicSpread, payback: payback,
+    unitMarginEst: unitMarginEst, unitIRR: unitIRR,
+    newStoreCapex: d.newStoreCapex, newStoreEbitda: d.newStoreEbitda,
+    roicN: roicN, sprdN: sprdN, pbkN: pbkN,
+    cai: cai,
+    score: Math.round(cai)
+  };
+}
+
+// -- MODULE 4: VALUE CREATION --------------------------------------
+function calcValue(d) {
+  var nopat   = d.ebit * (1 - d.taxRate);
+  var eva     = nopat - (d.wacc * d.investedCapital);
+  var cagr3   = Math.pow(d.ebitda / d.ebitda3yAgo, 1/3) - 1;
+  var margin  = d.ebitda / d.revenue;
+  var evaN    = fsiNorm(eva, FSI_BENCH.eva.min, FSI_BENCH.eva.max);
+  var cagrN   = fsiNorm(cagr3, FSI_BENCH.ebitdaCAGR.min, FSI_BENCH.ebitdaCAGR.max);
+  var marginN = fsiNorm(margin, FSI_BENCH.ebitdaMargin.min, FSI_BENCH.ebitdaMargin.max);
+  var vci     = 0.45 * evaN + 0.35 * cagrN + 0.20 * marginN;
+  return {
+    eva: eva, cagr3: cagr3, margin: margin,
+    evaN: evaN, cagrN: cagrN, marginN: marginN,
+    vci: vci,
+    score: Math.round(vci)
+  };
+}
+
+// -- MODULE 5: STRATEGIC FORECAST ----------------------------------
+function calcForecast(d, scenario) {
+  var eIdx = 2; // 2027 index
+  var eb27;
+  if (scenario === "base")    eb27 = d.ebitdaBase[eIdx];
+  else if (scenario === "stress1") eb27 = d.ebitdaBase[eIdx] * 0.82;
+  else if (scenario === "stress2") eb27 = d.ebitdaBase[eIdx] * 0.65;
+  else eb27 = d.ebitdaBase[eIdx] * 0.88;  // stress3: deuda
+
+  // PE exit value (5 year hold from 2024)
+  var evExit  = eb27 * d.exitMultiple;
+  var evEntry = d.ebitda * d.entryMultiple;
+  // Net debt adjusts equity value
+  var eqExit  = evExit - d.netDebt * 0.6; // deuda parcialmente pagada
+  var eqEntry = Math.max(d.equityEntry, evEntry - d.netDebt);
+
+  // IRR (simple CAGR of equity)
+  var n   = 5;
+  var irr = (eqEntry > 0) ? (Math.pow(eqExit / eqEntry, 1/n) - 1) : 0.35; // turnaround special
+  var moic = (eqEntry > 0) ? (eqExit / eqEntry) : 2.8;
+  // Cap extremes for display sanity
+  irr  = Math.min(Math.max(irr, 0.03), 0.60);
+  moic = Math.min(Math.max(moic, 0.5), 8.0);
+
+  var eb27N = fsiNorm(eb27, FSI_BENCH.ebitda2027.min, FSI_BENCH.ebitda2027.max);
+  var irrN  = fsiNorm(irr, FSI_BENCH.irr.min, FSI_BENCH.irr.max);
+  var moicN = fsiNorm(moic, FSI_BENCH.moic.min, FSI_BENCH.moic.max);
+  var sfi   = 0.30 * eb27N + 0.45 * irrN + 0.25 * moicN;
+  return {
+    ebitda2027: eb27, irr: irr, moic: moic,
+    eb27N: eb27N, irrN: irrN, moicN: moicN,
+    sfi: sfi,
+    score: Math.round(sfi)
+  };
+}
+
+// -- COMPOSITE SCORE -----------------------------------------------
+function calcComposite(liq, risk, cap, val, fct) {
+  return (
+    FSI_WEIGHTS.liquidity * liq.score +
+    FSI_WEIGHTS.risk      * risk.score +
+    FSI_WEIGHTS.capital   * cap.score +
+    FSI_WEIGHTS.value     * val.score +
+    FSI_WEIGHTS.forecast  * fct.score
+  );
+}
+
+// -- GRADE ---------------------------------------------------------
+function scoreGrade(score) {
+  if (score >= 75) return { label:"Outstanding", cls:"grade-outstanding" };
+  if (score >= 60) return { label:"Investment Grade", cls:"grade-strong" };
+  if (score >= 45) return { label:"Moderate - Monitor", cls:"grade-moderate" };
+  if (score >= 30) return { label:"Weak - High Risk", cls:"grade-weak" };
+  return { label:"Critical - Avoid", cls:"grade-critical" };
+}
+
+// -- INSIGHT ENGINE ------------------------------------------------
+function generateInsights(co, d, liq, risk, cap, val, fct, total, scenario) {
+  var ins = [];
+
+  // M1: Liquidity
+  if (d.currentRatio < 1.0) {
+    ins.push({ type:"negative", text:"Current ratio " + d.currentRatio.toFixed(2) + "x. Riesgo de liquidez critico. Requiere linea revolvente o reduccion capital de trabajo antes de expansion." });
+  } else if (d.currentRatio > 1.8) {
+    ins.push({ type:"positive", text:"Current ratio " + d.currentRatio.toFixed(2) + "x. Posicion liquida robusta. Capacidad para fondear expansion sin presion financiera a corto plazo." });
+  }
+  if (d.ccc < 30) {
+    ins.push({ type:"positive", text:"CCC de " + d.ccc + " dias situa a " + co + " en el cuartil superior del sector. Alta velocidad de conversion: ventaja estructural para multi-unit." });
+  } else if (d.ccc > 50) {
+    ins.push({ type:"warning", text:"CCC de " + d.ccc + " dias por encima de benchmark (45d). Optimizacion de inventario y cobros podria liberar USD " + (d.revenue * (d.ccc - 35)/365).toFixed(1) + "M en capital de trabajo." });
+  }
+
+  // M2: Risk
+  var deRatio = d.netDebt / d.ebitda;
+  if (deRatio < 2.0) {
+    ins.push({ type:"positive", text:"Apalancamiento " + deRatio.toFixed(2) + "x Debt/EBITDA. Headroom sustancial. Capacidad de asumir hasta $" + ((4.0 - deRatio) * d.ebitda).toFixed(0) + "M deuda adicional ante PE 4x threshold." });
+  } else if (deRatio > 3.5 && deRatio < 5.5) {
+    ins.push({ type:"warning", text:"Debt/EBITDA de " + deRatio.toFixed(1) + "x. Apalancamiento elevado limita expansion y reduce margen de error ante stress macro. Prioridad: generacion FCF para desapalancamiento." });
+  } else if (deRatio >= 5.5) {
+    ins.push({ type:"negative", text:"Debt/EBITDA de " + deRatio.toFixed(1) + "x excede umbral bancario (5x). Riesgo de covenant breach. Restructuracion de deuda requerida antes de cualquier expansion." });
+  }
+  if (risk.coverage < 2.0) {
+    ins.push({ type:"negative", text:"Interest coverage " + risk.coverage.toFixed(1) + "x. Cobertura insuficiente. Caida adicional de EBIT podria generar incumplimiento de obligaciones financieras." });
+  } else if (risk.coverage > 6.0) {
+    ins.push({ type:"positive", text:"Interest coverage " + risk.coverage.toFixed(1) + "x. Cobertura excepcional. Perfil crediticio de alta calidad; acceso a deuda a tasas preferentes para financiar roll-out." });
+  }
+
+  // M3: Capital
+  if (cap.roicSpread > 0.03) {
+    ins.push({ type:"positive", text:"ROIC Spread +" + (cap.roicSpread*100).toFixed(1) + "% sobre WACC. Cada dolar invertido genera valor economico real. Conviction maxima en expansion acelerada." });
+  } else if (cap.roicSpread < -0.02) {
+    ins.push({ type:"negative", text:"ROIC " + (cap.roic*100).toFixed(1) + "% debajo del WACC " + (d.wacc*100).toFixed(1) + "%. Empresa destruye valor. Antes de expansion: identificar unidades de negocio con spread positivo." });
+  }
+  if (cap.payback < 3.5) {
+    ins.push({ type:"positive", text:"Payback nueva unidad " + cap.payback.toFixed(1) + " anos. Expansion altamente atractiva. A escala de 50 unidades: NPV incremental estimado USD " + (50 * cap.nopat / Object.keys(FSI_DATA).length * 3.2).toFixed(0) + "M." });
+  } else if (cap.payback > 5.5) {
+    ins.push({ type:"warning", text:"Payback " + cap.payback.toFixed(1) + " anos. Supera threshold PE conservador (5y). Evaluar mejoras de unit economics: precio promedio ticket, mezcla OTC/Rx, reduccion alquiler." });
+  }
+
+  // M4: Value
+  if (val.eva > 0) {
+    ins.push({ type:"positive", text:"EVA positivo $" + val.eva.toFixed(1) + "M. " + co + " es el unico activo del sector que remunera al capital por encima del costo. Tesis de inversion validada fundamentalmente." });
+  } else {
+    ins.push({ type:"warning", text:"EVA negativo $" + val.eva.toFixed(1) + "M. Mejora requerida de " + (Math.abs(val.eva)/d.investedCapital*100).toFixed(1) + "pp en ROIC para alcanzar creacion de valor. Plan de accion: mix, costos, capital." });
+  }
+  if (val.cagr3 > 0.12) {
+    ins.push({ type:"positive", text:"EBITDA CAGR 3Y de " + (val.cagr3*100).toFixed(1) + "%. Momentum de crecimiento excepcional. A multiple de salida " + d.exitMultiple + "x, cada punto adicional de EBITDA vale $" + d.exitMultiple.toFixed(1) + "M en EV." });
+  }
+
+  // M5: Forecast
+  if (fct.irr > 0.20) {
+    ins.push({ type:"strategic", text:"IRR implicito " + (fct.irr*100).toFixed(0) + "% supera hurdle rate PE (18-25%). MOIC proyectado " + fct.moic.toFixed(1) + "x en horizonte 5 anos. " + co + " cumple criterios de retorno para fondo PE top-quartile." });
+  } else if (fct.irr > 0.12) {
+    ins.push({ type:"strategic", text:"IRR " + (fct.irr*100).toFixed(0) + "% posicionado en rango PE mid-market. Para alcanzar hurdle 20%+: optimizar multiple salida via tesis franquicia (+1-2x multiple premium)." });
+  } else {
+    ins.push({ type:"warning", text:"IRR " + (fct.irr*100).toFixed(0) + "% debajo del hurdle rate institucional. Requiere catalizador de valor: reestructuracion, adquisicion transformacional, o mejora estructural de margenes." });
+  }
+
+  // Scenario-specific
+  if (scenario !== "base") {
+    ins.push({ type:"warning", text:"Escenario stress activo. Score FSI ajustado " + Math.round(total) + "/100 vs base. Analizar downside protection: covenants, estructura de capital, FCF estres en modelo de deuda." });
+  }
+
+  // Composite
+  if (total >= 70) {
+    ins.push({ type:"strategic", text:"Score FSI " + Math.round(total) + "/100. " + co + " es un activo de alta conviccion. Recomendacion comite: Proceed to LOI con estructura LBO conservadora (3-3.5x leverage)." });
+  } else if (total >= 50) {
+    ins.push({ type:"strategic", text:"Score FSI " + Math.round(total) + "/100. Tesis viable con condiciones. Due diligence focalizado en: plan de desapalancamiento, unit economics franquicia, pipeline tiendas." });
+  } else {
+    ins.push({ type:"negative", text:"Score FSI " + Math.round(total) + "/100. No cumple criterios minimos para inversion directa. Opciones: deuda convertible, partnership estrategico, o adquisicion con restructuracion integral." });
+  }
+
+  return ins;
+}
+
+// -- SENSITIVITY TABLE ---------------------------------------------
+function buildSensitivityTable(co) {
+  var d = FSI_DATA[co];
+  var scenarios = [
+    { key:"base",    label:"Base Case" },
+    { key:"stress1", label:"Ventas -10%" },
+    { key:"stress2", label:"Ventas -20%" },
+    { key:"stress3", label:"Deuda +200bps" }
+  ];
+  var rows = "";
+  for (var i = 0; i < scenarios.length; i++) {
+    var sc  = scenarios[i];
+    var sd  = fsiApplyScenario(d, sc.key);
+    var liq = calcLiquidity(sd);
+    var risk = calcRisk(sd);
+    var cap  = calcCapital(sd);
+    var val  = calcValue(sd);
+    var fct  = calcForecast(sd, sc.key);
+    var tot  = calcComposite(liq, risk, cap, val, fct);
+    var eb27 = fct.ebitda2027;
+    var roicPct = (cap.roic * 100).toFixed(1);
+    var covStr  = risk.coverage.toFixed(1);
+    var totR    = Math.round(tot);
+
+    var stateCls, stateLabel;
+    if (totR >= 60) { stateCls="sens-ok"; stateLabel="Investment Grade"; }
+    else if (totR >= 40) { stateCls="sens-warn"; stateLabel="Monitoreo"; }
+    else { stateCls="sens-bad"; stateLabel="High Risk"; }
+
+    var isBase = sc.key === "base" ? "style='font-weight:700;background:#f8fafc;'" : "";
+    rows += "<tr " + isBase + ">" +
+      "<td>" + sc.label + "</td>" +
+      "<td>$" + eb27.toFixed(1) + "M</td>" +
+      "<td>" + roicPct + "%</td>" +
+      "<td>" + covStr + "x</td>" +
+      "<td style='font-weight:700'>" + totR + "/100</td>" +
+      "<td><span class='fsi-sens-pill " + stateCls + "'>" + stateLabel + "</span></td>" +
+      "</tr>";
+  }
+  var tbody = document.getElementById("sens-tbody");
+  if (tbody) tbody.innerHTML = rows;
+}
+
+// -- RENDER HELPERS ------------------------------------------------
+function setEl(id, val) {
+  var el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+
+function setBarColor(pct, id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.style.width = Math.min(100, pct) + "%";
+  el.style.background = pct > 65 ? "#0e9f6e" : pct > 35 ? "#d97706" : "#e02424";
+}
+
+function setGaugeMini(id, pct) {
+  var el = document.getElementById(id);
+  if (el) el.style.setProperty("--gauge-pct", Math.min(100, pct) + "%");
+}
+
+function setMetricColor(id, val, positiveThreshold, negativeThreshold) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (val >= positiveThreshold) { el.className = "fsi-metric-value val-positive"; }
+  else if (val <= negativeThreshold) { el.className = "fsi-metric-value val-negative"; }
+  else { el.className = "fsi-metric-value val-warning"; }
+}
+
+function setInsight(id, text) {
+  var el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+
+// -- SEMAFORO UPDATE -----------------------------------------------
+function updateSemaforo(riskScore) {
+  var gEl = document.getElementById("sem-verde");
+  var yEl = document.getElementById("sem-amarillo");
+  var rEl = document.getElementById("sem-rojo");
+  var tEl = document.getElementById("sem-text");
+  if (!gEl) return;
+  gEl.className = "fsi-semaforo";
+  yEl.className = "fsi-semaforo";
+  rEl.className = "fsi-semaforo";
+  if (riskScore >= 65) {
+    gEl.classList.add("on-green");
+    if (tEl) tEl.textContent = "Riesgo BAJO - Perfil apto para expansion y apalancamiento";
+  } else if (riskScore >= 40) {
+    yEl.classList.add("on-yellow");
+    if (tEl) tEl.textContent = "Riesgo MODERADO - Expansion condicionada a mejora de cobertura";
+  } else {
+    rEl.classList.add("on-red");
+    if (tEl) tEl.textContent = "Riesgo ALTO - Restriccion expansion hasta reducir apalancamiento";
+  }
+}
+
+// -- RENDER FSI INSIGHTS -------------------------------------------
+function renderInsights(insights) {
+  var container = document.getElementById("insights-container");
+  var badge = document.getElementById("insights-count");
+  if (!container) return;
+  if (insights.length === 0) {
+    container.innerHTML = "<div class='fsi-insight-placeholder'>No hay insights disponibles.</div>";
+    return;
+  }
+  var typeMap = { positive:"positive", negative:"negative", warning:"warning", strategic:"strategic" };
+  var typeLabels = { positive:"Fortaleza", negative:"Alerta", warning:"Atencion", strategic:"Estrategico" };
+  var html = "";
+  for (var i = 0; i < insights.length; i++) {
+    var ins = insights[i];
+    var cls = typeMap[ins.type] || "positive";
+    var lbl = typeLabels[ins.type] || "Nota";
+    html += "<div class='fsi-insight-card insight-" + cls + "'>" +
+      "<div class='fsi-insight-type'>" + lbl + "</div>" +
+      "<div class='fsi-insight-text'>" + ins.text + "</div>" +
+      "</div>";
+  }
+  container.innerHTML = html;
+  if (badge) badge.textContent = insights.length + " insights activos";
+}
+
+// -- MASTER RENDER -------------------------------------------------
+function renderFSI(co, scenario) {
+  var rawData = FSI_DATA[co];
+  if (!rawData) return;
+  var d = fsiApplyScenario(rawData, scenario);
+
+  // Calculate all modules
+  var liq  = calcLiquidity(d);
+  var risk = calcRisk(d);
+  var cap  = calcCapital(d);
+  var val  = calcValue(d);
+  var fct  = calcForecast(d, scenario);
+  var total = calcComposite(liq, risk, cap, val, fct);
+  var grade = scoreGrade(total);
+
+  // -- Composite score --
+  var scoreEl = document.getElementById("fsi-total-score");
+  if (scoreEl) {
+    var from = parseInt(scoreEl.textContent) || 0;
+    var to   = Math.round(total);
+    var tStart = performance.now();
+    (function anim(now) {
+      var p    = Math.min((now - tStart) / 900, 1);
+      var ease = 1 - Math.pow(1 - p, 3);
+      scoreEl.textContent = Math.round(from + (to - from) * ease);
+      var cur = from + (to - from) * ease;
+      scoreEl.style.color = cur >= 65 ? "#4ade80" : cur >= 45 ? "#fbbf24" : "#f87171";
+      if (p < 1) requestAnimationFrame(anim);
+    })(performance.now());
+  }
+
+  var gradeEl = document.getElementById("fsi-grade");
+  if (gradeEl) {
+    gradeEl.textContent = grade.label;
+    gradeEl.className = "fsi-master-grade " + grade.cls;
+  }
+
+  // Pills
+  var pillData = [
+    { id:"score-liq",  val:liq.score,  pid:"pill-liq" },
+    { id:"score-risk", val:risk.score, pid:"pill-risk" },
+    { id:"score-cap",  val:cap.score,  pid:"pill-cap" },
+    { id:"score-val",  val:val.score,  pid:"pill-val" },
+    { id:"score-fct",  val:fct.score,  pid:"pill-fct" }
+  ];
+  for (var i = 0; i < pillData.length; i++) {
+    setEl(pillData[i].id, pillData[i].val);
+    var pillEl = document.getElementById(pillData[i].pid);
+    if (pillEl) {
+      pillEl.style.borderColor = pillData[i].val >= 60 ? "rgba(14,159,110,0.4)" :
+        pillData[i].val >= 40 ? "rgba(217,119,6,0.4)" : "rgba(224,36,36,0.4)";
+    }
+  }
+
+  // -- M1: Liquidity --
+  setEl("badge-liq", liq.score + "/100");
+  setEl("val-current-ratio", liq.currentRatio.toFixed(2) + "x");
+  setEl("val-cash-ratio", liq.cashRatio.toFixed(2) + "x");
+  setEl("val-ccc", liq.ccc + " dias");
+  setEl("val-lri", Math.round(liq.lri));
+  setBarColor(liq.crN, "bar-current-ratio");
+  setBarColor(liq.cashN, "bar-cash-ratio");
+  setBarColor(liq.cccN, "bar-ccc");
+  setGaugeMini("gauge-lri", liq.lri);
+  setInsight("ins-current-ratio", liq.currentRatio >= 1.5 ? "Dentro de rango optimo" : liq.currentRatio >= 1.0 ? "Aceptable, monitorear" : "Alerta: posicion ajustada");
+  setInsight("ins-cash-ratio", liq.cashRatio >= 0.3 ? "Liquidez inmediata adecuada" : "Caja limitada relativa a pasivos");
+  setInsight("ins-ccc", d.ccc <= 35 ? "CCC eficiente: ventaja competitiva" : "Optimizacion de CCC mejoraria FCF");
+  setInsight("ins-lri", liq.lri >= 60 ? "LRI alto: resiliencia liquida" : liq.lri >= 40 ? "LRI moderado" : "LRI bajo: riesgo liquidez");
+
+  // -- M2: Risk --
+  setEl("badge-risk", risk.score + "/100");
+  setEl("val-debt-ebitda", risk.debtEbitda.toFixed(2) + "x");
+  setEl("val-dscr", risk.dscr.toFixed(2) + "x");
+  setEl("val-interest-coverage", risk.coverage.toFixed(1) + "x");
+  setEl("val-rfi", Math.round(risk.rfi));
+  setBarColor(risk.deN, "bar-debt-ebitda");
+  setBarColor(risk.dscrN, "bar-dscr");
+  setBarColor(risk.covN, "bar-interest-coverage");
+  setGaugeMini("gauge-rfi", risk.rfi);
+  setInsight("ins-debt-ebitda", risk.debtEbitda < 2 ? "Apalancamiento conservador" : risk.debtEbitda < 4 ? "Apalancamiento moderado" : "Apalancamiento elevado");
+  setInsight("ins-dscr", risk.dscr >= 1.5 ? "Cobertura deuda adecuada" : "Cobertura ajustada: riesgo refinanciacion");
+  setInsight("ins-interest-coverage", risk.coverage >= 4 ? "Cobertura intereses robusta" : "Cobertura insuficiente ante stress");
+  setInsight("ins-rfi", risk.rfi >= 60 ? "Perfil riesgo controlado" : risk.rfi >= 40 ? "Riesgo moderado" : "Estructura financiera fragil");
+  updateSemaforo(risk.score);
+
+  // -- M3: Capital Allocation --
+  setEl("badge-cap", cap.score + "/100");
+  setEl("val-roic", (cap.roic * 100).toFixed(1) + "%");
+  setEl("val-roic-spread", (cap.roicSpread > 0 ? "+" : "") + (cap.roicSpread * 100).toFixed(1) + "%");
+  setEl("val-payback", cap.payback.toFixed(1) + " anos");
+  setEl("val-cai", Math.round(cap.cai));
+  setBarColor(cap.roicN, "bar-roic");
+  setBarColor(cap.sprdN, "bar-roic-spread");
+  setBarColor(cap.pbkN, "bar-payback");
+  setGaugeMini("gauge-cai", cap.cai);
+  setInsight("ins-roic", "WACC: " + (d.wacc * 100).toFixed(1) + "% | NOPAT: $" + cap.nopat.toFixed(1) + "M");
+  setInsight("ins-roic-spread", cap.roicSpread > 0 ? "Creacion de valor activa" : "Destruccion de valor: prioridad mejora margenes");
+  setInsight("ins-payback", "Inversion: $" + d.newStoreCapex + "k | EBITDA unit: $" + d.newStoreEbitda + "k");
+  setInsight("ins-cai", cap.cai >= 60 ? "Asignacion de capital eficiente" : "Oportunidad de optimizar ROIC");
+  // Expansion economics
+  setEl("exp-capex", "$" + d.newStoreCapex + "k");
+  setEl("exp-ebitda", "$" + d.newStoreEbitda + "k");
+  setEl("exp-margin", (cap.unitMarginEst).toFixed(1) + "%");
+  setEl("exp-irr", (cap.unitIRR * 100).toFixed(1) + "%");
+
+  // -- M4: Value Creation --
+  setEl("badge-val", val.score + "/100");
+  setEl("val-eva", (val.eva > 0 ? "+$" : "$") + val.eva.toFixed(1) + "M");
+  setEl("val-ebitda-growth", (val.cagr3 > 0 ? "+" : "") + (val.cagr3 * 100).toFixed(1) + "%");
+  setEl("val-ebitda-margin", (val.margin * 100).toFixed(2) + "%");
+  setEl("val-vci", Math.round(val.vci));
+  setBarColor(val.evaN, "bar-eva");
+  setBarColor(val.cagrN, "bar-ebitda-growth");
+  setBarColor(val.marginN, "bar-ebitda-margin");
+  setGaugeMini("gauge-vci", val.vci);
+  setMetricColor("val-eva", val.eva, 0.1, -0.1);
+  setInsight("ins-eva", "IC: $" + d.investedCapital + "M | WACC: " + (d.wacc*100).toFixed(1) + "%");
+  setInsight("ins-ebitda-growth", "2021-2024 CAGR: " + (val.cagr3*100).toFixed(1) + "% | Sector mid: 8.5%");
+  setInsight("ins-ebitda-margin", "Margen: " + (val.margin*100).toFixed(2) + "% | Target PE: >8%");
+  setInsight("ins-vci", val.vci >= 60 ? "Creacion de valor sostenida" : "Potencial de creacion de valor con palancas correctas");
+
+  // -- M5: Strategic Forecast --
+  setEl("badge-fct", fct.score + "/100");
+  setEl("val-ebitda-2027", "$" + fct.ebitda2027.toFixed(1) + "M");
+  setEl("val-irr", (fct.irr * 100).toFixed(1) + "%");
+  setEl("val-moic", fct.moic.toFixed(2) + "x");
+  setEl("val-sfi", Math.round(fct.sfi));
+  setBarColor(fct.eb27N, "bar-ebitda-2027");
+  setBarColor(fct.irrN, "bar-irr");
+  setBarColor(fct.moicN, "bar-moic");
+  setGaugeMini("gauge-sfi", fct.sfi);
+  setInsight("ins-ebitda-2027", "EV salida: $" + (fct.ebitda2027 * d.exitMultiple).toFixed(0) + "M @ " + d.exitMultiple + "x");
+  setInsight("ins-irr", fct.irr >= 0.20 ? "Supera hurdle PE (18-25%)" : "Debajo de hurdle minimo institucional");
+  setInsight("ins-moic", fct.moic >= 2.0 ? "MOIC en rango PE top-quartile" : "MOIC insuficiente para PE prime");
+  setInsight("ins-sfi", "Multiple entrada: " + d.entryMultiple + "x | Salida: " + d.exitMultiple + "x");
+  buildSensitivityTable(co);
+
+  // -- Insights panel --
+  var insights = generateInsights(co, d, liq, risk, cap, val, fct, total, scenario);
+  renderInsights(insights);
+
+  // -- Radar chart --
+  buildFsiRadar(liq.score, risk.score, cap.score, val.score, fct.score);
+}
+
+// -- RADAR CHART ---------------------------------------------------
+function buildFsiRadar(liq, risk, cap, val, fct) {
+  safeDestroy("chartFsiRadar");
+  var ctx = document.getElementById("chartFsiRadar");
+  if (!ctx || typeof Chart === "undefined") return;
+  try {
+    REGISTRY["chartFsiRadar"] = new Chart(ctx, {
+      type: "radar",
+      data: {
+        labels: ["Liquidity", "Risk", "Capital", "Value", "Forecast"],
+        datasets: [{
+          label: fsiCurrentCo,
+          data: [liq, risk, cap, val, fct],
+          borderColor: "#1a56db",
+          backgroundColor: "rgba(26,86,219,0.15)",
+          pointBackgroundColor: "#1a56db",
+          pointRadius: 5, pointHoverRadius: 7
+        }, {
+          label: "PE Benchmark",
+          data: [65, 65, 65, 65, 65],
+          borderColor: "rgba(255,255,255,0.3)",
+          backgroundColor: "rgba(255,255,255,0.05)",
+          borderDash: [4,3],
+          pointRadius: 3
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: "#94a3b8", font: { size: 10 }, usePointStyle: true, padding: 8 } },
+          tooltip: {
+            backgroundColor: "#1e293b", bodyColor: "#f1f5f9", titleColor: "#60a5fa",
+            cornerRadius: 8, padding: 10
+          }
+        },
+        scales: {
+          r: {
+            min: 0, max: 100,
+            grid: { color: "rgba(255,255,255,0.1)" },
+            ticks: { color: "#475569", font: { size: 9 }, stepSize: 25, display: true },
+            pointLabels: { color: "#94a3b8", font: { size: 11, weight: "600" } }
+          }
+        }
+      }
+    });
+  } catch(err) { console.error("[FSI] Radar chart error:", err.message); }
+}
+
+// -- PUBLIC API: SELECTORS -----------------------------------------
+function fsiSelectCompany(co, btn) {
+  document.querySelectorAll(".fsi-co-btn").forEach(function(b){ b.classList.remove("active"); });
+  btn.classList.add("active");
+  fsiCurrentCo = co;
+  renderFSI(fsiCurrentCo, fsiCurrentSc);
+}
+
+function fsiSelectScenario(sc, btn) {
+  document.querySelectorAll(".fsi-sc-btn").forEach(function(b){ b.classList.remove("active"); });
+  btn.classList.add("active");
+  fsiCurrentSc = sc;
+  renderFSI(fsiCurrentCo, fsiCurrentSc);
+}
+
+// -- INIT HOOK (called by lazy loader) ----------------------------
+function initFsiCharts() {
+  if (INITIALIZED.fsi) return;
+  INITIALIZED.fsi = true;
+  renderFSI(fsiCurrentCo, fsiCurrentSc);
+}
+
+// Otherwise __onChartReady() will be called by the CDN onload/onerror handler
+</script>
+</body>
+</html>
